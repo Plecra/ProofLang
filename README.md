@@ -2,6 +2,11 @@
 
 ProofLang is a specialized language for implementing proof kernels. It is intended to be the most mechanically simple transformation that allows us to effectively describe inference rules and valid conclusions.
 
+ProofLang can be viewed as an optimization of Metamath's logic to be checkable
+with the most primitive algorithm I can manage, removing many of its constructs, subsitution,
+and derived rules. We lose metatheoretic disjoint variable conditions, so translation of metamath
+proofs will need to develop those premises internally.
+
 A theory in proof lang is defined exactly as a set of rules.
 
 ```rs
