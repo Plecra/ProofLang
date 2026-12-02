@@ -10,7 +10,7 @@ pub enum Step {
     Concat,
     Constant(String),
     DupString(u32),
-    PopString,
+    KeepString(u32),
 
     Show(Option<u32>),
 }
@@ -27,8 +27,8 @@ pub fn parse_step(names: &HashMap<&str, u32>, source: &str) -> Result<Step, Opti
         Ok(Step::Constant(s.to_string()))
     } else if let Some(n) = source.strip_prefix("dup_string ") {
         Ok(Step::DupString(n.parse()?))
-    } else if source == "pop_string" {
-        Ok(Step::PopString)
+    } else if let Some(n) = source.strip_prefix("keep_string ") {
+        Ok(Step::KeepString(n.parse()?))
     } else if let Some(n) = source.strip_prefix("show") {
         let n = n.trim_start();
         Ok(Step::Show((!n.is_empty()).then(|| n.parse()).transpose()?))
@@ -62,14 +62,20 @@ fn main() {
                 strings.push(s);
             }
             Ok(Step::DupString(n)) => {
-                strings.push(strings[strings.len() - n as usize].clone());
+                strings.push(strings[strings.len() - 1 - n as usize].clone());
             }
-            Ok(Step::PopString) => drop(strings.pop()),
+            Ok(Step::KeepString(n)) => {
+                strings.remove(strings.len() - 1 - n as usize);
+            },
             Ok(Step::Show(n)) => {
                 let thms = interpreter.theorems();
                 let n = n.unwrap_or(thms.len() as u32);
                 for (i, thm) in thms[thms.len() - n as usize..].iter().enumerate() {
                     println!("{}: {}", n as usize - i - 1, thm);
+                }
+                println!();
+                for (i, s) in strings.iter().enumerate() {
+                    println!("{}: {s:?}", strings.len() - i - 1);
                 }
                 println!("---");
             }
