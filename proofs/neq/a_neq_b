@@ -1,0 +1,1982 @@
+apply ListNil
+constant []
+dup 0
+constant ~
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant }
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant |
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant {
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant z
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant y
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant x
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant w
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant v
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant u
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant t
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant s
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant r
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant q
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant p
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant o
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant n
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant m
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant l
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant k
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant j
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant i
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant h
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant g
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant f
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant e
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant d
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant c
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant b
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant a
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant `
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant _
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant ^
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant ]
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant \
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant [
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant Z
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant Y
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant X
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant W
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant V
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant U
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant T
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant S
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant R
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant Q
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant P
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant O
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant N
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant M
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant L
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant K
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant J
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant I
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant H
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant G
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant F
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant E
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant D
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant C
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant B
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant A
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant @
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant ?
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant >
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant =
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant <
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant ;
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant :
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant 9
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant 8
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant 7
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant 6
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant 5
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant 4
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant 3
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant 2
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant 1
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant 0
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant /
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant .
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant -
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant ,
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant +
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant *
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant )
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant (
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant '
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant &
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant %
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant $
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant #
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant "
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant !
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup 0
+constant  
+dup_string 0
+dup_string 2
+apply ListCons
+constant [[
+dup_string 1
+concat
+constant ]
+concat
+dup_string 2
+concat
+constant ]
+concat
+keep_string 1
+dup_string 94
+dup 94
+apply TailOfHere
+dup_string 93
+dup 94
+apply TailOfHere
+dup_string 92
+dup 94
+apply TailOfHere
+dup_string 91
+dup 94
+apply TailOfHere
+dup_string 90
+dup 94
+apply TailOfHere
+dup_string 89
+dup 94
+apply TailOfHere
+dup_string 88
+dup 94
+apply TailOfHere
+dup_string 87
+dup 94
+apply TailOfHere
+dup_string 86
+dup 94
+apply TailOfHere
+dup_string 85
+dup 94
+apply TailOfHere
+dup_string 84
+dup 94
+apply TailOfHere
+dup_string 83
+dup 94
+apply TailOfHere
+dup_string 82
+dup 94
+apply TailOfHere
+dup_string 81
+dup 94
+apply TailOfHere
+dup_string 80
+dup 94
+apply TailOfHere
+dup_string 79
+dup 94
+apply TailOfHere
+dup_string 78
+dup 94
+apply TailOfHere
+dup_string 77
+dup 94
+apply TailOfHere
+dup_string 76
+dup 94
+apply TailOfHere
+dup_string 75
+dup 94
+apply TailOfHere
+dup_string 74
+dup 94
+apply TailOfHere
+dup_string 73
+dup 94
+apply TailOfHere
+dup_string 72
+dup 94
+apply TailOfHere
+dup_string 71
+dup 94
+apply TailOfHere
+dup_string 70
+dup 94
+apply TailOfHere
+dup_string 69
+dup 94
+apply TailOfHere
+dup_string 68
+dup 94
+apply TailOfHere
+dup_string 67
+dup 94
+apply TailOfHere
+dup_string 66
+dup 94
+apply TailOfHere
+dup_string 65
+dup 94
+apply TailOfHere
+dup_string 64
+dup 94
+apply TailOfHere
+dup_string 63
+dup 94
+apply TailOfHere
+dup_string 62
+dup 94
+apply TailOfHere
+dup_string 61
+dup 94
+apply TailOfHere
+dup_string 60
+dup 94
+apply TailOfHere
+dup_string 59
+dup 94
+apply TailOfHere
+dup_string 58
+dup 94
+apply TailOfHere
+dup_string 57
+dup 94
+apply TailOfHere
+dup_string 56
+dup 94
+apply TailOfHere
+dup_string 55
+dup 94
+apply TailOfHere
+dup_string 54
+dup 94
+apply TailOfHere
+dup_string 53
+dup 94
+apply TailOfHere
+dup_string 52
+dup 94
+apply TailOfHere
+dup_string 51
+dup 94
+apply TailOfHere
+dup_string 50
+dup 94
+apply TailOfHere
+dup_string 49
+dup 94
+apply TailOfHere
+dup_string 48
+dup 94
+apply TailOfHere
+dup_string 47
+dup 94
+apply TailOfHere
+dup_string 46
+dup 94
+apply TailOfHere
+dup_string 45
+dup 94
+apply TailOfHere
+dup_string 44
+dup 94
+apply TailOfHere
+dup_string 43
+dup 94
+apply TailOfHere
+dup_string 42
+dup 94
+apply TailOfHere
+dup_string 41
+dup 94
+apply TailOfHere
+dup_string 40
+dup 94
+apply TailOfHere
+dup_string 39
+dup 94
+apply TailOfHere
+dup_string 38
+dup 94
+apply TailOfHere
+dup_string 37
+dup 94
+apply TailOfHere
+dup_string 36
+dup 94
+apply TailOfHere
+dup_string 35
+dup 94
+apply TailOfHere
+dup_string 34
+dup 94
+apply TailOfHere
+dup_string 33
+dup 94
+apply TailOfHere
+dup_string 32
+dup 94
+apply TailOfHere
+dup_string 31
+dup 94
+apply TailOfHere
+dup_string 30
+dup 94
+apply TailOfHere
+dup_string 29
+dup 94
+apply TailOfHere
+dup_string 28
+dup 94
+apply TailOfHere
+dup_string 27
+dup 94
+apply TailOfHere
+dup_string 26
+dup 94
+apply TailOfHere
+dup_string 25
+dup 94
+apply TailOfHere
+dup_string 24
+dup 94
+apply TailOfHere
+dup_string 23
+dup 94
+apply TailOfHere
+dup_string 22
+dup 94
+apply TailOfHere
+dup_string 21
+dup 94
+apply TailOfHere
+dup_string 20
+dup 94
+apply TailOfHere
+dup_string 19
+dup 94
+apply TailOfHere
+dup_string 18
+dup 94
+apply TailOfHere
+dup_string 17
+dup 94
+apply TailOfHere
+dup_string 16
+dup 94
+apply TailOfHere
+dup_string 15
+dup 94
+apply TailOfHere
+dup_string 14
+dup 94
+apply TailOfHere
+dup_string 13
+dup 94
+apply TailOfHere
+dup_string 12
+dup 94
+apply TailOfHere
+dup_string 11
+dup 94
+apply TailOfHere
+dup_string 10
+dup 94
+apply TailOfHere
+dup_string 9
+dup 94
+apply TailOfHere
+dup_string 8
+dup 94
+apply TailOfHere
+dup_string 7
+dup 94
+apply TailOfHere
+dup_string 6
+dup 94
+apply TailOfHere
+dup_string 5
+dup 94
+apply TailOfHere
+dup_string 4
+dup 94
+apply TailOfHere
+dup_string 3
+dup 94
+apply TailOfHere
+dup_string 2
+dup 94
+apply TailOfHere
+dup_string 1
+dup 94
+apply TailOfHere
+dup_string 0
+dup 94
+apply TailOfHere
+apply AsciiDef
+dup 66
+constant `
+dup_string 66
+dup_string 67
+apply TailOfThere
+constant _
+dup_string 66
+dup_string 66
+apply TailOfThere
+constant ^
+dup_string 66
+dup_string 65
+apply TailOfThere
+constant ]
+dup_string 66
+dup_string 64
+apply TailOfThere
+constant \
+dup_string 66
+dup_string 63
+apply TailOfThere
+constant [
+dup_string 66
+dup_string 62
+apply TailOfThere
+constant Z
+dup_string 66
+dup_string 61
+apply TailOfThere
+constant Y
+dup_string 66
+dup_string 60
+apply TailOfThere
+constant X
+dup_string 66
+dup_string 59
+apply TailOfThere
+constant W
+dup_string 66
+dup_string 58
+apply TailOfThere
+constant V
+dup_string 66
+dup_string 57
+apply TailOfThere
+constant U
+dup_string 66
+dup_string 56
+apply TailOfThere
+constant T
+dup_string 66
+dup_string 55
+apply TailOfThere
+constant S
+dup_string 66
+dup_string 54
+apply TailOfThere
+constant R
+dup_string 66
+dup_string 53
+apply TailOfThere
+constant Q
+dup_string 66
+dup_string 52
+apply TailOfThere
+constant P
+dup_string 66
+dup_string 51
+apply TailOfThere
+constant O
+dup_string 66
+dup_string 50
+apply TailOfThere
+constant N
+dup_string 66
+dup_string 49
+apply TailOfThere
+constant M
+dup_string 66
+dup_string 48
+apply TailOfThere
+constant L
+dup_string 66
+dup_string 47
+apply TailOfThere
+constant K
+dup_string 66
+dup_string 46
+apply TailOfThere
+constant J
+dup_string 66
+dup_string 45
+apply TailOfThere
+constant I
+dup_string 66
+dup_string 44
+apply TailOfThere
+constant H
+dup_string 66
+dup_string 43
+apply TailOfThere
+constant G
+dup_string 66
+dup_string 42
+apply TailOfThere
+constant F
+dup_string 66
+dup_string 41
+apply TailOfThere
+constant E
+dup_string 66
+dup_string 40
+apply TailOfThere
+constant D
+dup_string 66
+dup_string 39
+apply TailOfThere
+constant C
+dup_string 66
+dup_string 38
+apply TailOfThere
+constant B
+dup_string 66
+dup_string 37
+apply TailOfThere
+constant A
+dup_string 66
+dup_string 36
+apply TailOfThere
+constant @
+dup_string 66
+dup_string 35
+apply TailOfThere
+constant ?
+dup_string 66
+dup_string 34
+apply TailOfThere
+constant >
+dup_string 66
+dup_string 33
+apply TailOfThere
+constant =
+dup_string 66
+dup_string 32
+apply TailOfThere
+constant <
+dup_string 66
+dup_string 31
+apply TailOfThere
+constant ;
+dup_string 66
+dup_string 30
+apply TailOfThere
+constant :
+dup_string 66
+dup_string 29
+apply TailOfThere
+constant 9
+dup_string 66
+dup_string 28
+apply TailOfThere
+constant 8
+dup_string 66
+dup_string 27
+apply TailOfThere
+constant 7
+dup_string 66
+dup_string 26
+apply TailOfThere
+constant 6
+dup_string 66
+dup_string 25
+apply TailOfThere
+constant 5
+dup_string 66
+dup_string 24
+apply TailOfThere
+constant 4
+dup_string 66
+dup_string 23
+apply TailOfThere
+constant 3
+dup_string 66
+dup_string 22
+apply TailOfThere
+constant 2
+dup_string 66
+dup_string 21
+apply TailOfThere
+constant 1
+dup_string 66
+dup_string 20
+apply TailOfThere
+constant 0
+dup_string 66
+dup_string 19
+apply TailOfThere
+constant /
+dup_string 66
+dup_string 18
+apply TailOfThere
+constant .
+dup_string 66
+dup_string 17
+apply TailOfThere
+constant -
+dup_string 66
+dup_string 16
+apply TailOfThere
+constant ,
+dup_string 66
+dup_string 15
+apply TailOfThere
+constant +
+dup_string 66
+dup_string 14
+apply TailOfThere
+constant *
+dup_string 66
+dup_string 13
+apply TailOfThere
+constant )
+dup_string 66
+dup_string 12
+apply TailOfThere
+constant (
+dup_string 66
+dup_string 11
+apply TailOfThere
+constant '
+dup_string 66
+dup_string 10
+apply TailOfThere
+constant &
+dup_string 66
+dup_string 9
+apply TailOfThere
+constant %
+dup_string 66
+dup_string 8
+apply TailOfThere
+constant $
+dup_string 66
+dup_string 7
+apply TailOfThere
+constant #
+dup_string 66
+dup_string 6
+apply TailOfThere
+constant "
+dup_string 66
+dup_string 5
+apply TailOfThere
+constant !
+dup_string 66
+dup_string 4
+apply TailOfThere
+constant  
+dup_string 66
+dup_string 3
+apply TailOfThere
+constant a
+dup_string 67
+dup_string 2
+apply Member
+dup_string 0
+constant a
+apply CharDef
+show
