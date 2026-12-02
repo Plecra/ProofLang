@@ -67,15 +67,18 @@ fn main() {
             Ok(Step::KeepString(n)) => {
                 strings.remove(strings.len() - 1 - n as usize);
             },
-            Ok(Step::Show(n)) => {
+            Ok(Step::Show(n_)) => {
                 let thms = interpreter.theorems();
-                let n = n.unwrap_or(thms.len() as u32);
+                let n = n_.unwrap_or(thms.len() as u32);
                 for (i, thm) in thms[thms.len() - n as usize..].iter().enumerate() {
                     println!("{}: {}", n as usize - i - 1, thm);
                 }
-                println!();
-                for (i, s) in strings.iter().enumerate() {
-                    println!("{}: {s:?}", strings.len() - i - 1);
+                if n_.is_none() {
+
+                    println!();
+                    for (i, s) in strings.iter().enumerate() {
+                        println!("{}: {s:?}", strings.len() - i - 1);
+                    }
                 }
                 println!("---");
             }

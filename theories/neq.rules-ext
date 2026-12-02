@@ -1,16 +1,25 @@
 ListNil: List []
 ListCons head tail: List #1 ==> List [[#0]#1]
 
-TailOfHere list: List #0 ==> #0 tail-of #0
-TailOfThere head tail list: #1 tail-of #2 ==> #1 tail-of [[#0]#2]
-
-Member head tail list: [[#0]#1] tail-of #2 ==> member #2 #0
-
 // we dont handle crlf yet, I'm thinking we'll use heredoc quotes soon
 // this is 32-126
 AsciiDef: Ascii [[ ][[!][["][[#][[$][[%][[&][['][[(][[)][[*][[+][[,][[-][[.][[/][[0][[1][[2][[3][[4][[5][[6][[7][[8][[9][[:][[;][[<][[=][[>][[?][[@][[A][[B][[C][[D][[E][[F][[G][[H][[I][[J][[K][[L][[M][[N][[O][[P][[Q][[R][[S][[T][[U][[V][[W][[X][[Y][[Z][[[][[\][[]][[^][[_][[`][[a][[b][[c][[d][[e][[f][[g][[h][[i][[j][[k][[l][[m][[n][[o][[p][[q][[r][[s][[t][[u][[v][[w][[x][[y][[z][[{][[|][[}][[~][]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]
-CharDef ascii c: Ascii #0 ==> member #0 #1 ==> Char #1
+// Sfx x: x is a suffix of the Ascii list. It is unary, and only ever derived by walking
+// down from the fixed Ascii constant, which shows that it's a CharList before we've defined Char.
+// Requiring List #1 pins the split of [[#0]#1] so #0 is exactly one element.
+SfxHere ascii: Ascii #0 ==> Sfx #0
+SfxNext head tail: Sfx [[#0]#1] ==> List #1 ==> Sfx #1
 
-CharLtOfSequenced ascii c1 c2 t1: Ascii #0 ==> [[#1]#3] tail-of #0 ==> member #3 #2 ==> Char.Lt #1 #2
-CharNeqOfLt a b: Char.Lt #s1 #s2 ==> Char.NEq #s1 #s2
-CharNEqSymm a b: Char.Neq #s1 #s2 ==> Char.NEq #s2 #s1
+CharDef head tail: Sfx [[#0]#1] ==> List #1 ==> Char #0
+
+// CharList x: a list whose elements are all (single) Chars, so its parse is unambiguous
+CharListNil: CharList []
+CharListCons c t: Char #0 ==> CharList #1 ==> CharList [[#0]#1]
+
+// In c t: c is an element of the CharList t. c is always a Char, hence one character wide
+InHere c t: Char #0 ==> CharList #1 ==> In #0 [[#0]#1]
+InThere c h t: In #0 #2 ==> Char #1 ==> In #0 [[#1]#2]
+
+CharLtOfSequenced c1 t c2: Sfx [[#0]#1] ==> List #1 ==> In #2 #1 ==> Char.Lt #0 #2
+CharNeqOfLt a b: Char.Lt #0 #1 ==> Char.NEq #0 #1
+CharNEqSymm a b: Char.NEq #0 #1 ==> Char.NEq #1 #0

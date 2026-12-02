@@ -1,10 +1,5 @@
-apply ListNil
 constant []
-dup 0
 constant ~
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -14,12 +9,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant }
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -29,12 +19,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant |
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -44,12 +29,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant {
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -59,12 +39,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant z
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -74,12 +49,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant y
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -89,12 +59,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant x
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -104,12 +69,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant w
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -119,12 +79,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant v
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -134,12 +89,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant u
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -149,12 +99,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant t
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -164,12 +109,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant s
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -179,12 +119,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant r
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -194,12 +129,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant q
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -209,12 +139,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant p
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -224,12 +149,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant o
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -239,12 +159,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant n
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -254,12 +169,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant m
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -269,12 +179,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant l
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -284,12 +189,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant k
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -299,12 +199,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant j
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -314,12 +209,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant i
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -329,12 +219,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant h
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -344,12 +229,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant g
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -359,12 +239,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant f
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -374,12 +249,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant e
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -389,12 +259,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant d
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -404,12 +269,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant c
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -419,12 +279,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant b
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -434,12 +289,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant a
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -449,12 +299,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant `
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -464,12 +309,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant _
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -479,12 +319,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant ^
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -494,12 +329,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant ]
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -509,12 +339,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant \
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -524,12 +349,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant [
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -539,12 +359,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant Z
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -554,12 +369,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant Y
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -569,12 +379,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant X
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -584,12 +389,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant W
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -599,12 +399,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant V
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -614,12 +409,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant U
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -629,12 +419,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant T
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -644,12 +429,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant S
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -659,12 +439,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant R
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -674,12 +449,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant Q
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -689,12 +459,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant P
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -704,12 +469,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant O
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -719,12 +479,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant N
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -734,12 +489,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant M
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -749,12 +499,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant L
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -764,12 +509,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant K
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -779,12 +519,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant J
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -794,12 +529,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant I
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -809,12 +539,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant H
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -824,12 +549,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant G
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -839,12 +559,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant F
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -854,12 +569,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant E
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -869,12 +579,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant D
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -884,12 +589,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant C
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -899,12 +599,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant B
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -914,12 +609,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant A
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -929,12 +619,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant @
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -944,12 +629,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant ?
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -959,12 +639,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant >
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -974,12 +649,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant =
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -989,12 +659,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant <
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -1004,12 +669,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant ;
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -1019,12 +679,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant :
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -1034,12 +689,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant 9
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -1049,12 +699,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant 8
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -1064,12 +709,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant 7
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -1079,12 +719,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant 6
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -1094,12 +729,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant 5
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -1109,12 +739,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant 4
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -1124,12 +749,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant 3
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -1139,12 +759,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant 2
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -1154,12 +769,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant 1
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -1169,12 +779,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant 0
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -1184,12 +789,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant /
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -1199,12 +799,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant .
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -1214,12 +809,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant -
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -1229,12 +819,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant ,
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -1244,12 +829,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant +
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -1259,12 +839,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant *
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -1274,12 +849,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant )
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -1289,12 +859,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant (
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -1304,12 +869,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant '
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -1319,12 +879,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant &
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -1334,12 +889,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant %
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -1349,12 +899,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant $
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -1364,12 +909,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant #
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -1379,12 +919,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant "
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -1394,12 +929,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant !
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -1409,12 +939,7 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup 0
 constant  
-dup_string 0
-dup_string 2
-apply ListCons
 constant [[
 dup_string 1
 concat
@@ -1424,559 +949,1830 @@ dup_string 2
 concat
 constant ]
 concat
-keep_string 1
-dup_string 94
-dup 94
-apply TailOfHere
+apply ListNil
+dup 0
+dup_string 189
+dup_string 191
+apply ListCons
+dup 0
+dup_string 187
+dup_string 189
+apply ListCons
+dup 0
+dup_string 185
+dup_string 187
+apply ListCons
+dup 0
+dup_string 183
+dup_string 185
+apply ListCons
+dup 0
+dup_string 181
+dup_string 183
+apply ListCons
+dup 0
+dup_string 179
+dup_string 181
+apply ListCons
+dup 0
+dup_string 177
+dup_string 179
+apply ListCons
+dup 0
+dup_string 175
+dup_string 177
+apply ListCons
+dup 0
+dup_string 173
+dup_string 175
+apply ListCons
+dup 0
+dup_string 171
+dup_string 173
+apply ListCons
+dup 0
+dup_string 169
+dup_string 171
+apply ListCons
+dup 0
+dup_string 167
+dup_string 169
+apply ListCons
+dup 0
+dup_string 165
+dup_string 167
+apply ListCons
+dup 0
+dup_string 163
+dup_string 165
+apply ListCons
+dup 0
+dup_string 161
+dup_string 163
+apply ListCons
+dup 0
+dup_string 159
+dup_string 161
+apply ListCons
+dup 0
+dup_string 157
+dup_string 159
+apply ListCons
+dup 0
+dup_string 155
+dup_string 157
+apply ListCons
+dup 0
+dup_string 153
+dup_string 155
+apply ListCons
+dup 0
+dup_string 151
+dup_string 153
+apply ListCons
+dup 0
+dup_string 149
+dup_string 151
+apply ListCons
+dup 0
+dup_string 147
+dup_string 149
+apply ListCons
+dup 0
+dup_string 145
+dup_string 147
+apply ListCons
+dup 0
+dup_string 143
+dup_string 145
+apply ListCons
+dup 0
+dup_string 141
+dup_string 143
+apply ListCons
+dup 0
+dup_string 139
+dup_string 141
+apply ListCons
+dup 0
+dup_string 137
+dup_string 139
+apply ListCons
+dup 0
+dup_string 135
+dup_string 137
+apply ListCons
+dup 0
+dup_string 133
+dup_string 135
+apply ListCons
+dup 0
+dup_string 131
+dup_string 133
+apply ListCons
+dup 0
+dup_string 129
+dup_string 131
+apply ListCons
+dup 0
+dup_string 127
+dup_string 129
+apply ListCons
+dup 0
+dup_string 125
+dup_string 127
+apply ListCons
+dup 0
+dup_string 123
+dup_string 125
+apply ListCons
+dup 0
+dup_string 121
+dup_string 123
+apply ListCons
+dup 0
+dup_string 119
+dup_string 121
+apply ListCons
+dup 0
+dup_string 117
+dup_string 119
+apply ListCons
+dup 0
+dup_string 115
+dup_string 117
+apply ListCons
+dup 0
+dup_string 113
+dup_string 115
+apply ListCons
+dup 0
+dup_string 111
+dup_string 113
+apply ListCons
+dup 0
+dup_string 109
+dup_string 111
+apply ListCons
+dup 0
+dup_string 107
+dup_string 109
+apply ListCons
+dup 0
+dup_string 105
+dup_string 107
+apply ListCons
+dup 0
+dup_string 103
+dup_string 105
+apply ListCons
+dup 0
+dup_string 101
+dup_string 103
+apply ListCons
+dup 0
+dup_string 99
+dup_string 101
+apply ListCons
+dup 0
+dup_string 97
+dup_string 99
+apply ListCons
+dup 0
+dup_string 95
+dup_string 97
+apply ListCons
+dup 0
 dup_string 93
-dup 94
-apply TailOfHere
-dup_string 92
-dup 94
-apply TailOfHere
+dup_string 95
+apply ListCons
+dup 0
 dup_string 91
-dup 94
-apply TailOfHere
-dup_string 90
-dup 94
-apply TailOfHere
+dup_string 93
+apply ListCons
+dup 0
 dup_string 89
-dup 94
-apply TailOfHere
-dup_string 88
-dup 94
-apply TailOfHere
+dup_string 91
+apply ListCons
+dup 0
 dup_string 87
-dup 94
-apply TailOfHere
-dup_string 86
-dup 94
-apply TailOfHere
+dup_string 89
+apply ListCons
+dup 0
 dup_string 85
-dup 94
-apply TailOfHere
-dup_string 84
-dup 94
-apply TailOfHere
+dup_string 87
+apply ListCons
+dup 0
 dup_string 83
-dup 94
-apply TailOfHere
-dup_string 82
-dup 94
-apply TailOfHere
+dup_string 85
+apply ListCons
+dup 0
 dup_string 81
-dup 94
-apply TailOfHere
-dup_string 80
-dup 94
-apply TailOfHere
+dup_string 83
+apply ListCons
+dup 0
 dup_string 79
-dup 94
-apply TailOfHere
-dup_string 78
-dup 94
-apply TailOfHere
+dup_string 81
+apply ListCons
+dup 0
 dup_string 77
-dup 94
-apply TailOfHere
-dup_string 76
-dup 94
-apply TailOfHere
+dup_string 79
+apply ListCons
+dup 0
 dup_string 75
-dup 94
-apply TailOfHere
-dup_string 74
-dup 94
-apply TailOfHere
+dup_string 77
+apply ListCons
+dup 0
 dup_string 73
-dup 94
-apply TailOfHere
-dup_string 72
-dup 94
-apply TailOfHere
+dup_string 75
+apply ListCons
+dup 0
 dup_string 71
-dup 94
-apply TailOfHere
-dup_string 70
-dup 94
-apply TailOfHere
+dup_string 73
+apply ListCons
+dup 0
 dup_string 69
-dup 94
-apply TailOfHere
-dup_string 68
-dup 94
-apply TailOfHere
+dup_string 71
+apply ListCons
+dup 0
 dup_string 67
-dup 94
-apply TailOfHere
-dup_string 66
-dup 94
-apply TailOfHere
+dup_string 69
+apply ListCons
+dup 0
 dup_string 65
-dup 94
-apply TailOfHere
-dup_string 64
-dup 94
-apply TailOfHere
+dup_string 67
+apply ListCons
+dup 0
 dup_string 63
-dup 94
-apply TailOfHere
-dup_string 62
-dup 94
-apply TailOfHere
+dup_string 65
+apply ListCons
+dup 0
 dup_string 61
-dup 94
-apply TailOfHere
-dup_string 60
-dup 94
-apply TailOfHere
+dup_string 63
+apply ListCons
+dup 0
 dup_string 59
-dup 94
-apply TailOfHere
-dup_string 58
-dup 94
-apply TailOfHere
+dup_string 61
+apply ListCons
+dup 0
 dup_string 57
-dup 94
-apply TailOfHere
-dup_string 56
-dup 94
-apply TailOfHere
+dup_string 59
+apply ListCons
+dup 0
 dup_string 55
-dup 94
-apply TailOfHere
-dup_string 54
-dup 94
-apply TailOfHere
+dup_string 57
+apply ListCons
+dup 0
 dup_string 53
-dup 94
-apply TailOfHere
-dup_string 52
-dup 94
-apply TailOfHere
+dup_string 55
+apply ListCons
+dup 0
 dup_string 51
-dup 94
-apply TailOfHere
-dup_string 50
-dup 94
-apply TailOfHere
+dup_string 53
+apply ListCons
+dup 0
 dup_string 49
-dup 94
-apply TailOfHere
-dup_string 48
-dup 94
-apply TailOfHere
+dup_string 51
+apply ListCons
+dup 0
 dup_string 47
-dup 94
-apply TailOfHere
-dup_string 46
-dup 94
-apply TailOfHere
+dup_string 49
+apply ListCons
+dup 0
 dup_string 45
-dup 94
-apply TailOfHere
-dup_string 44
-dup 94
-apply TailOfHere
+dup_string 47
+apply ListCons
+dup 0
 dup_string 43
-dup 94
-apply TailOfHere
-dup_string 42
-dup 94
-apply TailOfHere
+dup_string 45
+apply ListCons
+dup 0
 dup_string 41
-dup 94
-apply TailOfHere
-dup_string 40
-dup 94
-apply TailOfHere
+dup_string 43
+apply ListCons
+dup 0
 dup_string 39
-dup 94
-apply TailOfHere
-dup_string 38
-dup 94
-apply TailOfHere
+dup_string 41
+apply ListCons
+dup 0
 dup_string 37
-dup 94
-apply TailOfHere
-dup_string 36
-dup 94
-apply TailOfHere
+dup_string 39
+apply ListCons
+dup 0
 dup_string 35
-dup 94
-apply TailOfHere
-dup_string 34
-dup 94
-apply TailOfHere
+dup_string 37
+apply ListCons
+dup 0
 dup_string 33
-dup 94
-apply TailOfHere
-dup_string 32
-dup 94
-apply TailOfHere
+dup_string 35
+apply ListCons
+dup 0
 dup_string 31
-dup 94
-apply TailOfHere
-dup_string 30
-dup 94
-apply TailOfHere
+dup_string 33
+apply ListCons
+dup 0
 dup_string 29
-dup 94
-apply TailOfHere
-dup_string 28
-dup 94
-apply TailOfHere
+dup_string 31
+apply ListCons
+dup 0
 dup_string 27
-dup 94
-apply TailOfHere
-dup_string 26
-dup 94
-apply TailOfHere
+dup_string 29
+apply ListCons
+dup 0
 dup_string 25
-dup 94
-apply TailOfHere
-dup_string 24
-dup 94
-apply TailOfHere
+dup_string 27
+apply ListCons
+dup 0
 dup_string 23
-dup 94
-apply TailOfHere
-dup_string 22
-dup 94
-apply TailOfHere
+dup_string 25
+apply ListCons
+dup 0
 dup_string 21
-dup 94
-apply TailOfHere
-dup_string 20
-dup 94
-apply TailOfHere
+dup_string 23
+apply ListCons
+dup 0
 dup_string 19
-dup 94
-apply TailOfHere
-dup_string 18
-dup 94
-apply TailOfHere
+dup_string 21
+apply ListCons
+dup 0
 dup_string 17
-dup 94
-apply TailOfHere
-dup_string 16
-dup 94
-apply TailOfHere
+dup_string 19
+apply ListCons
+dup 0
 dup_string 15
-dup 94
-apply TailOfHere
-dup_string 14
-dup 94
-apply TailOfHere
+dup_string 17
+apply ListCons
+dup 0
 dup_string 13
-dup 94
-apply TailOfHere
-dup_string 12
-dup 94
-apply TailOfHere
+dup_string 15
+apply ListCons
+dup 0
 dup_string 11
-dup 94
-apply TailOfHere
-dup_string 10
-dup 94
-apply TailOfHere
+dup_string 13
+apply ListCons
+dup 0
 dup_string 9
-dup 94
-apply TailOfHere
-dup_string 8
-dup 94
-apply TailOfHere
+dup_string 11
+apply ListCons
+dup 0
 dup_string 7
-dup 94
-apply TailOfHere
-dup_string 6
-dup 94
-apply TailOfHere
+dup_string 9
+apply ListCons
+dup 0
 dup_string 5
-dup 94
-apply TailOfHere
-dup_string 4
-dup 94
-apply TailOfHere
+dup_string 7
+apply ListCons
+dup 0
 dup_string 3
-dup 94
-apply TailOfHere
-dup_string 2
-dup 94
-apply TailOfHere
+dup_string 5
+apply ListCons
+dup 0
 dup_string 1
-dup 94
-apply TailOfHere
-dup_string 0
-dup 94
-apply TailOfHere
-apply AsciiDef
-dup 66
-constant `
-dup_string 66
-dup_string 67
-apply TailOfThere
-constant _
-dup_string 66
-dup_string 66
-apply TailOfThere
-constant ^
-dup_string 66
-dup_string 65
-apply TailOfThere
-constant ]
-dup_string 66
-dup_string 64
-apply TailOfThere
-constant \
-dup_string 66
-dup_string 63
-apply TailOfThere
-constant [
-dup_string 66
-dup_string 62
-apply TailOfThere
-constant Z
-dup_string 66
-dup_string 61
-apply TailOfThere
-constant Y
-dup_string 66
-dup_string 60
-apply TailOfThere
-constant X
-dup_string 66
-dup_string 59
-apply TailOfThere
-constant W
-dup_string 66
-dup_string 58
-apply TailOfThere
-constant V
-dup_string 66
-dup_string 57
-apply TailOfThere
-constant U
-dup_string 66
-dup_string 56
-apply TailOfThere
-constant T
-dup_string 66
-dup_string 55
-apply TailOfThere
-constant S
-dup_string 66
-dup_string 54
-apply TailOfThere
-constant R
-dup_string 66
-dup_string 53
-apply TailOfThere
-constant Q
-dup_string 66
-dup_string 52
-apply TailOfThere
-constant P
-dup_string 66
-dup_string 51
-apply TailOfThere
-constant O
-dup_string 66
-dup_string 50
-apply TailOfThere
-constant N
-dup_string 66
-dup_string 49
-apply TailOfThere
-constant M
-dup_string 66
-dup_string 48
-apply TailOfThere
-constant L
-dup_string 66
-dup_string 47
-apply TailOfThere
-constant K
-dup_string 66
-dup_string 46
-apply TailOfThere
-constant J
-dup_string 66
-dup_string 45
-apply TailOfThere
-constant I
-dup_string 66
-dup_string 44
-apply TailOfThere
-constant H
-dup_string 66
-dup_string 43
-apply TailOfThere
-constant G
-dup_string 66
-dup_string 42
-apply TailOfThere
-constant F
-dup_string 66
-dup_string 41
-apply TailOfThere
-constant E
-dup_string 66
-dup_string 40
-apply TailOfThere
-constant D
-dup_string 66
-dup_string 39
-apply TailOfThere
-constant C
-dup_string 66
-dup_string 38
-apply TailOfThere
-constant B
-dup_string 66
-dup_string 37
-apply TailOfThere
-constant A
-dup_string 66
-dup_string 36
-apply TailOfThere
-constant @
-dup_string 66
-dup_string 35
-apply TailOfThere
-constant ?
-dup_string 66
-dup_string 34
-apply TailOfThere
-constant >
-dup_string 66
-dup_string 33
-apply TailOfThere
-constant =
-dup_string 66
-dup_string 32
-apply TailOfThere
-constant <
-dup_string 66
-dup_string 31
-apply TailOfThere
-constant ;
-dup_string 66
-dup_string 30
-apply TailOfThere
-constant :
-dup_string 66
-dup_string 29
-apply TailOfThere
-constant 9
-dup_string 66
-dup_string 28
-apply TailOfThere
-constant 8
-dup_string 66
-dup_string 27
-apply TailOfThere
-constant 7
-dup_string 66
-dup_string 26
-apply TailOfThere
-constant 6
-dup_string 66
-dup_string 25
-apply TailOfThere
-constant 5
-dup_string 66
-dup_string 24
-apply TailOfThere
-constant 4
-dup_string 66
-dup_string 23
-apply TailOfThere
-constant 3
-dup_string 66
-dup_string 22
-apply TailOfThere
-constant 2
-dup_string 66
-dup_string 21
-apply TailOfThere
-constant 1
-dup_string 66
-dup_string 20
-apply TailOfThere
-constant 0
-dup_string 66
-dup_string 19
-apply TailOfThere
-constant /
-dup_string 66
-dup_string 18
-apply TailOfThere
-constant .
-dup_string 66
-dup_string 17
-apply TailOfThere
-constant -
-dup_string 66
-dup_string 16
-apply TailOfThere
-constant ,
-dup_string 66
-dup_string 15
-apply TailOfThere
-constant +
-dup_string 66
-dup_string 14
-apply TailOfThere
-constant *
-dup_string 66
-dup_string 13
-apply TailOfThere
-constant )
-dup_string 66
-dup_string 12
-apply TailOfThere
-constant (
-dup_string 66
-dup_string 11
-apply TailOfThere
-constant '
-dup_string 66
-dup_string 10
-apply TailOfThere
-constant &
-dup_string 66
-dup_string 9
-apply TailOfThere
-constant %
-dup_string 66
-dup_string 8
-apply TailOfThere
-constant $
-dup_string 66
-dup_string 7
-apply TailOfThere
-constant #
-dup_string 66
-dup_string 6
-apply TailOfThere
-constant "
-dup_string 66
-dup_string 5
-apply TailOfThere
-constant !
-dup_string 66
-dup_string 4
-apply TailOfThere
-constant  
-dup_string 66
 dup_string 3
-apply TailOfThere
-constant a
-dup_string 67
-dup_string 2
-apply Member
+apply ListCons
+apply AsciiDef
 dup_string 0
-constant a
+apply SfxHere
+dup 0
+dup 3
+dup_string 1
+dup_string 3
+apply SfxNext
+dup 0
+dup 5
+dup_string 3
+dup_string 5
+apply SfxNext
+dup 0
+dup 7
+dup_string 5
+dup_string 7
+apply SfxNext
+dup 0
+dup 9
+dup_string 7
+dup_string 9
+apply SfxNext
+dup 0
+dup 11
+dup_string 9
+dup_string 11
+apply SfxNext
+dup 0
+dup 13
+dup_string 11
+dup_string 13
+apply SfxNext
+dup 0
+dup 15
+dup_string 13
+dup_string 15
+apply SfxNext
+dup 0
+dup 17
+dup_string 15
+dup_string 17
+apply SfxNext
+dup 0
+dup 19
+dup_string 17
+dup_string 19
+apply SfxNext
+dup 0
+dup 21
+dup_string 19
+dup_string 21
+apply SfxNext
+dup 0
+dup 23
+dup_string 21
+dup_string 23
+apply SfxNext
+dup 0
+dup 25
+dup_string 23
+dup_string 25
+apply SfxNext
+dup 0
+dup 27
+dup_string 25
+dup_string 27
+apply SfxNext
+dup 0
+dup 29
+dup_string 27
+dup_string 29
+apply SfxNext
+dup 0
+dup 31
+dup_string 29
+dup_string 31
+apply SfxNext
+dup 0
+dup 33
+dup_string 31
+dup_string 33
+apply SfxNext
+dup 0
+dup 35
+dup_string 33
+dup_string 35
+apply SfxNext
+dup 0
+dup 37
+dup_string 35
+dup_string 37
+apply SfxNext
+dup 0
+dup 39
+dup_string 37
+dup_string 39
+apply SfxNext
+dup 0
+dup 41
+dup_string 39
+dup_string 41
+apply SfxNext
+dup 0
+dup 43
+dup_string 41
+dup_string 43
+apply SfxNext
+dup 0
+dup 45
+dup_string 43
+dup_string 45
+apply SfxNext
+dup 0
+dup 47
+dup_string 45
+dup_string 47
+apply SfxNext
+dup 0
+dup 49
+dup_string 47
+dup_string 49
+apply SfxNext
+dup 0
+dup 51
+dup_string 49
+dup_string 51
+apply SfxNext
+dup 0
+dup 53
+dup_string 51
+dup_string 53
+apply SfxNext
+dup 0
+dup 55
+dup_string 53
+dup_string 55
+apply SfxNext
+dup 0
+dup 57
+dup_string 55
+dup_string 57
+apply SfxNext
+dup 0
+dup 59
+dup_string 57
+dup_string 59
+apply SfxNext
+dup 0
+dup 61
+dup_string 59
+dup_string 61
+apply SfxNext
+dup 0
+dup 63
+dup_string 61
+dup_string 63
+apply SfxNext
+dup 0
+dup 65
+dup_string 63
+dup_string 65
+apply SfxNext
+dup 0
+dup 67
+dup_string 65
+dup_string 67
+apply SfxNext
+dup 0
+dup 69
+dup_string 67
+dup_string 69
+apply SfxNext
+dup 0
+dup 71
+dup_string 69
+dup_string 71
+apply SfxNext
+dup 0
+dup 73
+dup_string 71
+dup_string 73
+apply SfxNext
+dup 0
+dup 75
+dup_string 73
+dup_string 75
+apply SfxNext
+dup 0
+dup 77
+dup_string 75
+dup_string 77
+apply SfxNext
+dup 0
+dup 79
+dup_string 77
+dup_string 79
+apply SfxNext
+dup 0
+dup 81
+dup_string 79
+dup_string 81
+apply SfxNext
+dup 0
+dup 83
+dup_string 81
+dup_string 83
+apply SfxNext
+dup 0
+dup 85
+dup_string 83
+dup_string 85
+apply SfxNext
+dup 0
+dup 87
+dup_string 85
+dup_string 87
+apply SfxNext
+dup 0
+dup 89
+dup_string 87
+dup_string 89
+apply SfxNext
+dup 0
+dup 91
+dup_string 89
+dup_string 91
+apply SfxNext
+dup 0
+dup 93
+dup_string 91
+dup_string 93
+apply SfxNext
+dup 0
+dup 95
+dup_string 93
+dup_string 95
+apply SfxNext
+dup 0
+dup 97
+dup_string 95
+dup_string 97
+apply SfxNext
+dup 0
+dup 99
+dup_string 97
+dup_string 99
+apply SfxNext
+dup 0
+dup 101
+dup_string 99
+dup_string 101
+apply SfxNext
+dup 0
+dup 103
+dup_string 101
+dup_string 103
+apply SfxNext
+dup 0
+dup 105
+dup_string 103
+dup_string 105
+apply SfxNext
+dup 0
+dup 107
+dup_string 105
+dup_string 107
+apply SfxNext
+dup 0
+dup 109
+dup_string 107
+dup_string 109
+apply SfxNext
+dup 0
+dup 111
+dup_string 109
+dup_string 111
+apply SfxNext
+dup 0
+dup 113
+dup_string 111
+dup_string 113
+apply SfxNext
+dup 0
+dup 115
+dup_string 113
+dup_string 115
+apply SfxNext
+dup 0
+dup 117
+dup_string 115
+dup_string 117
+apply SfxNext
+dup 0
+dup 119
+dup_string 117
+dup_string 119
+apply SfxNext
+dup 0
+dup 121
+dup_string 119
+dup_string 121
+apply SfxNext
+dup 0
+dup 123
+dup_string 121
+dup_string 123
+apply SfxNext
+dup 0
+dup 125
+dup_string 123
+dup_string 125
+apply SfxNext
+dup 0
+dup 127
+dup_string 125
+dup_string 127
+apply SfxNext
+dup 0
+dup 129
+dup_string 127
+dup_string 129
+apply SfxNext
+dup 0
+dup 131
+dup_string 129
+dup_string 131
+apply SfxNext
+dup 0
+dup 133
+dup_string 131
+dup_string 133
+apply SfxNext
+dup 0
+dup 135
+dup_string 133
+dup_string 135
+apply SfxNext
+dup 0
+dup 137
+dup_string 135
+dup_string 137
+apply SfxNext
+dup 0
+dup 139
+dup_string 137
+dup_string 139
+apply SfxNext
+dup 0
+dup 141
+dup_string 139
+dup_string 141
+apply SfxNext
+dup 0
+dup 143
+dup_string 141
+dup_string 143
+apply SfxNext
+dup 0
+dup 145
+dup_string 143
+dup_string 145
+apply SfxNext
+dup 0
+dup 147
+dup_string 145
+dup_string 147
+apply SfxNext
+dup 0
+dup 149
+dup_string 147
+dup_string 149
+apply SfxNext
+dup 0
+dup 151
+dup_string 149
+dup_string 151
+apply SfxNext
+dup 0
+dup 153
+dup_string 151
+dup_string 153
+apply SfxNext
+dup 0
+dup 155
+dup_string 153
+dup_string 155
+apply SfxNext
+dup 0
+dup 157
+dup_string 155
+dup_string 157
+apply SfxNext
+dup 0
+dup 159
+dup_string 157
+dup_string 159
+apply SfxNext
+dup 0
+dup 161
+dup_string 159
+dup_string 161
+apply SfxNext
+dup 0
+dup 163
+dup_string 161
+dup_string 163
+apply SfxNext
+dup 0
+dup 165
+dup_string 163
+dup_string 165
+apply SfxNext
+dup 0
+dup 167
+dup_string 165
+dup_string 167
+apply SfxNext
+dup 0
+dup 169
+dup_string 167
+dup_string 169
+apply SfxNext
+dup 0
+dup 171
+dup_string 169
+dup_string 171
+apply SfxNext
+dup 0
+dup 173
+dup_string 171
+dup_string 173
+apply SfxNext
+dup 0
+dup 175
+dup_string 173
+dup_string 175
+apply SfxNext
+dup 0
+dup 177
+dup_string 175
+dup_string 177
+apply SfxNext
+dup 0
+dup 179
+dup_string 177
+dup_string 179
+apply SfxNext
+dup 0
+dup 181
+dup_string 179
+dup_string 181
+apply SfxNext
+dup 0
+dup 183
+dup_string 181
+dup_string 183
+apply SfxNext
+dup 0
+dup 185
+dup_string 183
+dup_string 185
+apply SfxNext
+dup 0
+dup 187
+dup_string 185
+dup_string 187
+apply SfxNext
+dup 0
+dup 189
+dup_string 187
+dup_string 189
+apply SfxNext
+dup 0
+dup 191
+dup_string 189
+dup_string 191
+apply SfxNext
+apply CharListNil
+dup 2
+dup 193
+dup_string 189
+dup_string 191
 apply CharDef
-show
+dup 0
+dup 2
+dup_string 189
+dup_string 191
+apply CharListCons
+dup 5
+dup 194
+dup_string 187
+dup_string 189
+apply CharDef
+dup 0
+dup 2
+dup_string 187
+dup_string 189
+apply CharListCons
+dup 8
+dup 195
+dup_string 185
+dup_string 187
+apply CharDef
+dup 0
+dup 2
+dup_string 185
+dup_string 187
+apply CharListCons
+dup 11
+dup 196
+dup_string 183
+dup_string 185
+apply CharDef
+dup 0
+dup 2
+dup_string 183
+dup_string 185
+apply CharListCons
+dup 14
+dup 197
+dup_string 181
+dup_string 183
+apply CharDef
+dup 0
+dup 2
+dup_string 181
+dup_string 183
+apply CharListCons
+dup 17
+dup 198
+dup_string 179
+dup_string 181
+apply CharDef
+dup 0
+dup 2
+dup_string 179
+dup_string 181
+apply CharListCons
+dup 20
+dup 199
+dup_string 177
+dup_string 179
+apply CharDef
+dup 0
+dup 2
+dup_string 177
+dup_string 179
+apply CharListCons
+dup 23
+dup 200
+dup_string 175
+dup_string 177
+apply CharDef
+dup 0
+dup 2
+dup_string 175
+dup_string 177
+apply CharListCons
+dup 26
+dup 201
+dup_string 173
+dup_string 175
+apply CharDef
+dup 0
+dup 2
+dup_string 173
+dup_string 175
+apply CharListCons
+dup 29
+dup 202
+dup_string 171
+dup_string 173
+apply CharDef
+dup 0
+dup 2
+dup_string 171
+dup_string 173
+apply CharListCons
+dup 32
+dup 203
+dup_string 169
+dup_string 171
+apply CharDef
+dup 0
+dup 2
+dup_string 169
+dup_string 171
+apply CharListCons
+dup 35
+dup 204
+dup_string 167
+dup_string 169
+apply CharDef
+dup 0
+dup 2
+dup_string 167
+dup_string 169
+apply CharListCons
+dup 38
+dup 205
+dup_string 165
+dup_string 167
+apply CharDef
+dup 0
+dup 2
+dup_string 165
+dup_string 167
+apply CharListCons
+dup 41
+dup 206
+dup_string 163
+dup_string 165
+apply CharDef
+dup 0
+dup 2
+dup_string 163
+dup_string 165
+apply CharListCons
+dup 44
+dup 207
+dup_string 161
+dup_string 163
+apply CharDef
+dup 0
+dup 2
+dup_string 161
+dup_string 163
+apply CharListCons
+dup 47
+dup 208
+dup_string 159
+dup_string 161
+apply CharDef
+dup 0
+dup 2
+dup_string 159
+dup_string 161
+apply CharListCons
+dup 50
+dup 209
+dup_string 157
+dup_string 159
+apply CharDef
+dup 0
+dup 2
+dup_string 157
+dup_string 159
+apply CharListCons
+dup 53
+dup 210
+dup_string 155
+dup_string 157
+apply CharDef
+dup 0
+dup 2
+dup_string 155
+dup_string 157
+apply CharListCons
+dup 56
+dup 211
+dup_string 153
+dup_string 155
+apply CharDef
+dup 0
+dup 2
+dup_string 153
+dup_string 155
+apply CharListCons
+dup 59
+dup 212
+dup_string 151
+dup_string 153
+apply CharDef
+dup 0
+dup 2
+dup_string 151
+dup_string 153
+apply CharListCons
+dup 62
+dup 213
+dup_string 149
+dup_string 151
+apply CharDef
+dup 0
+dup 2
+dup_string 149
+dup_string 151
+apply CharListCons
+dup 65
+dup 214
+dup_string 147
+dup_string 149
+apply CharDef
+dup 0
+dup 2
+dup_string 147
+dup_string 149
+apply CharListCons
+dup 68
+dup 215
+dup_string 145
+dup_string 147
+apply CharDef
+dup 0
+dup 2
+dup_string 145
+dup_string 147
+apply CharListCons
+dup 71
+dup 216
+dup_string 143
+dup_string 145
+apply CharDef
+dup 0
+dup 2
+dup_string 143
+dup_string 145
+apply CharListCons
+dup 74
+dup 217
+dup_string 141
+dup_string 143
+apply CharDef
+dup 0
+dup 2
+dup_string 141
+dup_string 143
+apply CharListCons
+dup 77
+dup 218
+dup_string 139
+dup_string 141
+apply CharDef
+dup 0
+dup 2
+dup_string 139
+dup_string 141
+apply CharListCons
+dup 80
+dup 219
+dup_string 137
+dup_string 139
+apply CharDef
+dup 0
+dup 2
+dup_string 137
+dup_string 139
+apply CharListCons
+dup 83
+dup 220
+dup_string 135
+dup_string 137
+apply CharDef
+dup 0
+dup 2
+dup_string 135
+dup_string 137
+apply CharListCons
+dup 86
+dup 221
+dup_string 133
+dup_string 135
+apply CharDef
+dup 0
+dup 2
+dup_string 133
+dup_string 135
+apply CharListCons
+dup 89
+dup 222
+dup_string 131
+dup_string 133
+apply CharDef
+dup 0
+dup 2
+dup_string 131
+dup_string 133
+apply CharListCons
+dup 92
+dup 223
+dup_string 129
+dup_string 131
+apply CharDef
+dup 0
+dup 2
+dup_string 129
+dup_string 131
+apply CharListCons
+dup 95
+dup 224
+dup_string 127
+dup_string 129
+apply CharDef
+dup 0
+dup 2
+dup_string 127
+dup_string 129
+apply CharListCons
+dup 98
+dup 225
+dup_string 125
+dup_string 127
+apply CharDef
+dup 0
+dup 2
+dup_string 125
+dup_string 127
+apply CharListCons
+dup 101
+dup 226
+dup_string 123
+dup_string 125
+apply CharDef
+dup 0
+dup 2
+dup_string 123
+dup_string 125
+apply CharListCons
+dup 104
+dup 227
+dup_string 121
+dup_string 123
+apply CharDef
+dup 0
+dup 2
+dup_string 121
+dup_string 123
+apply CharListCons
+dup 107
+dup 228
+dup_string 119
+dup_string 121
+apply CharDef
+dup 0
+dup 2
+dup_string 119
+dup_string 121
+apply CharListCons
+dup 110
+dup 229
+dup_string 117
+dup_string 119
+apply CharDef
+dup 0
+dup 2
+dup_string 117
+dup_string 119
+apply CharListCons
+dup 113
+dup 230
+dup_string 115
+dup_string 117
+apply CharDef
+dup 0
+dup 2
+dup_string 115
+dup_string 117
+apply CharListCons
+dup 116
+dup 231
+dup_string 113
+dup_string 115
+apply CharDef
+dup 0
+dup 2
+dup_string 113
+dup_string 115
+apply CharListCons
+dup 119
+dup 232
+dup_string 111
+dup_string 113
+apply CharDef
+dup 0
+dup 2
+dup_string 111
+dup_string 113
+apply CharListCons
+dup 122
+dup 233
+dup_string 109
+dup_string 111
+apply CharDef
+dup 0
+dup 2
+dup_string 109
+dup_string 111
+apply CharListCons
+dup 125
+dup 234
+dup_string 107
+dup_string 109
+apply CharDef
+dup 0
+dup 2
+dup_string 107
+dup_string 109
+apply CharListCons
+dup 128
+dup 235
+dup_string 105
+dup_string 107
+apply CharDef
+dup 0
+dup 2
+dup_string 105
+dup_string 107
+apply CharListCons
+dup 131
+dup 236
+dup_string 103
+dup_string 105
+apply CharDef
+dup 0
+dup 2
+dup_string 103
+dup_string 105
+apply CharListCons
+dup 134
+dup 237
+dup_string 101
+dup_string 103
+apply CharDef
+dup 0
+dup 2
+dup_string 101
+dup_string 103
+apply CharListCons
+dup 137
+dup 238
+dup_string 99
+dup_string 101
+apply CharDef
+dup 0
+dup 2
+dup_string 99
+dup_string 101
+apply CharListCons
+dup 140
+dup 239
+dup_string 97
+dup_string 99
+apply CharDef
+dup 0
+dup 2
+dup_string 97
+dup_string 99
+apply CharListCons
+dup 143
+dup 240
+dup_string 95
+dup_string 97
+apply CharDef
+dup 0
+dup 2
+dup_string 95
+dup_string 97
+apply CharListCons
+dup 146
+dup 241
+dup_string 93
+dup_string 95
+apply CharDef
+dup 0
+dup 2
+dup_string 93
+dup_string 95
+apply CharListCons
+dup 149
+dup 242
+dup_string 91
+dup_string 93
+apply CharDef
+dup 0
+dup 2
+dup_string 91
+dup_string 93
+apply CharListCons
+dup 152
+dup 243
+dup_string 89
+dup_string 91
+apply CharDef
+dup 0
+dup 2
+dup_string 89
+dup_string 91
+apply CharListCons
+dup 155
+dup 244
+dup_string 87
+dup_string 89
+apply CharDef
+dup 0
+dup 2
+dup_string 87
+dup_string 89
+apply CharListCons
+dup 158
+dup 245
+dup_string 85
+dup_string 87
+apply CharDef
+dup 0
+dup 2
+dup_string 85
+dup_string 87
+apply CharListCons
+dup 161
+dup 246
+dup_string 83
+dup_string 85
+apply CharDef
+dup 0
+dup 2
+dup_string 83
+dup_string 85
+apply CharListCons
+dup 164
+dup 247
+dup_string 81
+dup_string 83
+apply CharDef
+dup 0
+dup 2
+dup_string 81
+dup_string 83
+apply CharListCons
+dup 167
+dup 248
+dup_string 79
+dup_string 81
+apply CharDef
+dup 0
+dup 2
+dup_string 79
+dup_string 81
+apply CharListCons
+dup 170
+dup 249
+dup_string 77
+dup_string 79
+apply CharDef
+dup 0
+dup 2
+dup_string 77
+dup_string 79
+apply CharListCons
+dup 173
+dup 250
+dup_string 75
+dup_string 77
+apply CharDef
+dup 0
+dup 2
+dup_string 75
+dup_string 77
+apply CharListCons
+dup 176
+dup 251
+dup_string 73
+dup_string 75
+apply CharDef
+dup 0
+dup 2
+dup_string 73
+dup_string 75
+apply CharListCons
+dup 179
+dup 252
+dup_string 71
+dup_string 73
+apply CharDef
+dup 0
+dup 2
+dup_string 71
+dup_string 73
+apply CharListCons
+dup 182
+dup 253
+dup_string 69
+dup_string 71
+apply CharDef
+dup 0
+dup 2
+dup_string 69
+dup_string 71
+apply CharListCons
+dup 185
+dup 254
+dup_string 67
+dup_string 69
+apply CharDef
+dup 0
+dup 2
+dup_string 67
+dup_string 69
+apply CharListCons
+dup 188
+dup 255
+dup_string 65
+dup_string 67
+apply CharDef
+dup 0
+dup 2
+dup_string 65
+dup_string 67
+apply CharListCons
+dup 191
+dup 256
+dup_string 63
+dup_string 65
+apply CharDef
+dup 0
+dup 2
+dup_string 63
+dup_string 65
+apply CharListCons
+dup 194
+dup 257
+dup_string 61
+dup_string 63
+apply CharDef
+dup 0
+dup 2
+dup_string 61
+dup_string 63
+apply CharListCons
+dup 197
+dup 258
+dup_string 59
+dup_string 61
+apply CharDef
+dup 0
+dup 2
+dup_string 59
+dup_string 61
+apply CharListCons
+dup 200
+dup 259
+dup_string 57
+dup_string 59
+apply CharDef
+dup 0
+dup 2
+dup_string 57
+dup_string 59
+apply CharListCons
+dup 203
+dup 260
+dup_string 55
+dup_string 57
+apply CharDef
+dup 0
+dup 2
+dup_string 55
+dup_string 57
+apply CharListCons
+dup 206
+dup 261
+dup_string 53
+dup_string 55
+apply CharDef
+dup 0
+dup 2
+dup_string 53
+dup_string 55
+apply CharListCons
+dup 209
+dup 262
+dup_string 51
+dup_string 53
+apply CharDef
+dup 0
+dup 2
+dup_string 51
+dup_string 53
+apply CharListCons
+dup 212
+dup 263
+dup_string 49
+dup_string 51
+apply CharDef
+dup 0
+dup 2
+dup_string 49
+dup_string 51
+apply CharListCons
+dup 215
+dup 264
+dup_string 47
+dup_string 49
+apply CharDef
+dup 0
+dup 2
+dup_string 47
+dup_string 49
+apply CharListCons
+dup 218
+dup 265
+dup_string 45
+dup_string 47
+apply CharDef
+dup 0
+dup 2
+dup_string 45
+dup_string 47
+apply CharListCons
+dup 221
+dup 266
+dup_string 43
+dup_string 45
+apply CharDef
+dup 0
+dup 2
+dup_string 43
+dup_string 45
+apply CharListCons
+dup 224
+dup 267
+dup_string 41
+dup_string 43
+apply CharDef
+dup 0
+dup 2
+dup_string 41
+dup_string 43
+apply CharListCons
+dup 227
+dup 268
+dup_string 39
+dup_string 41
+apply CharDef
+dup 0
+dup 2
+dup_string 39
+dup_string 41
+apply CharListCons
+dup 230
+dup 269
+dup_string 37
+dup_string 39
+apply CharDef
+dup 0
+dup 2
+dup_string 37
+dup_string 39
+apply CharListCons
+dup 233
+dup 270
+dup_string 35
+dup_string 37
+apply CharDef
+dup 0
+dup 2
+dup_string 35
+dup_string 37
+apply CharListCons
+dup 236
+dup 271
+dup_string 33
+dup_string 35
+apply CharDef
+dup 0
+dup 2
+dup_string 33
+dup_string 35
+apply CharListCons
+dup 239
+dup 272
+dup_string 31
+dup_string 33
+apply CharDef
+dup 0
+dup 2
+dup_string 31
+dup_string 33
+apply CharListCons
+dup 242
+dup 273
+dup_string 29
+dup_string 31
+apply CharDef
+dup 0
+dup 2
+dup_string 29
+dup_string 31
+apply CharListCons
+dup 245
+dup 274
+dup_string 27
+dup_string 29
+apply CharDef
+dup 0
+dup 2
+dup_string 27
+dup_string 29
+apply CharListCons
+dup 248
+dup 275
+dup_string 25
+dup_string 27
+apply CharDef
+dup 0
+dup 2
+dup_string 25
+dup_string 27
+apply CharListCons
+dup 251
+dup 276
+dup_string 23
+dup_string 25
+apply CharDef
+dup 0
+dup 2
+dup_string 23
+dup_string 25
+apply CharListCons
+dup 254
+dup 277
+dup_string 21
+dup_string 23
+apply CharDef
+dup 0
+dup 2
+dup_string 21
+dup_string 23
+apply CharListCons
+dup 257
+dup 278
+dup_string 19
+dup_string 21
+apply CharDef
+dup 0
+dup 2
+dup_string 19
+dup_string 21
+apply CharListCons
+dup 260
+dup 279
+dup_string 17
+dup_string 19
+apply CharDef
+dup 0
+dup 2
+dup_string 17
+dup_string 19
+apply CharListCons
+dup 263
+dup 280
+dup_string 15
+dup_string 17
+apply CharDef
+dup 0
+dup 2
+dup_string 15
+dup_string 17
+apply CharListCons
+dup 266
+dup 281
+dup_string 13
+dup_string 15
+apply CharDef
+dup 0
+dup 2
+dup_string 13
+dup_string 15
+apply CharListCons
+dup 269
+dup 282
+dup_string 11
+dup_string 13
+apply CharDef
+dup 0
+dup 2
+dup_string 11
+dup_string 13
+apply CharListCons
+dup 272
+dup 283
+dup_string 9
+dup_string 11
+apply CharDef
+dup 0
+dup 2
+dup_string 9
+dup_string 11
+apply CharListCons
+dup 275
+dup 284
+dup_string 7
+dup_string 9
+apply CharDef
+dup 0
+dup 2
+dup_string 7
+dup_string 9
+apply CharListCons
+dup 278
+dup 285
+dup_string 5
+dup_string 7
+apply CharDef
+dup 0
+dup 2
+dup_string 5
+dup_string 7
+apply CharListCons
+dup 281
+dup 286
+dup_string 3
+dup_string 5
+apply CharDef
+dup 0
+dup 2
+dup_string 3
+dup_string 5
+apply CharListCons
+dup 284
+dup 287
+dup_string 1
+dup_string 3
+apply CharDef
+dup 0
+dup 2
+dup_string 1
+dup_string 3
+apply CharListCons
+dup 133
+dup 135
+dup_string 133
+dup_string 135
+apply InHere
+dup 222
+dup 355
+dup 2
+dup_string 131
+dup_string 133
+dup_string 135
+apply CharLtOfSequenced
+dup 0
+dup_string 131
+dup_string 134
+apply CharNeqOfLt
+show 1
