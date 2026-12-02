@@ -54,3 +54,38 @@ cat proof-session | prooflang my-theory.rules-ext
 I have a collection (at time of writing, of one) of theories in `theories`: These are ProofLang
 programs, defining a new theory which can be loaded by the interpreter, and `proofs` contains proof
 demonstrations for each theory
+
+---
+
+## Plans
+
+In a loose order, the goals I have in mind here are
+
+1. Develop a few more theories
+    - the not-eq theory
+    - the regex theory
+    - the constant theory (effectively a subset of the regex theory without alternatives)
+    - the cfg theory
+    - finish the stlc theory
+2. Build an optimized kernel implementation
+    - Define strings as interned concatenation trees, and check equality with union find. 
+      (Equality will have to be a little savvy about traversing the tree, keeping nodes in lockstep
+       to discover new equalities on substrings that need to go in the union find)
+      Check that this is effective/make any necessary tweaks to the proof format
+    - make the not-eq, constant and regex theories primitive
+3. Expand the preprocessor
+    - Add variable definitions, expanding to a string with a particular fixed predicate on them
+    - sugar for ebnf definitions translating into standard rules
+    - At a stretch, also implement the "contextual variables": Picking the right parse rules in cases like
+      `cx |- e1 : a -> b ==> cx |- e2 : a ==> cx |- e1 e2 : b`: We need `e2` to be an (Atom | Lam)
+4. Self host
+    - define the judgement that a string is valid within a ProofLang theory
+      (My understanding of why this is sound is that the strings make the transformation finite: To grow
+       the assertion you're making you need to write a longer string redefining the theory, so we're
+       not actually quantifying over a universe in a Russel way)
+    - define the judgement that an extended rules definition elaborates to
+      a ProofLang definition
+    - and therefore use it to define extended proof validity,
+      which should now be sufficient to allow any core kernel to validate extended proofs,
+      by chainloading through this
+5. Verify the theories/provide a general translation into a proof assistant
