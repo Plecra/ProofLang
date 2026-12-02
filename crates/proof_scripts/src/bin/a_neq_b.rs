@@ -21,12 +21,12 @@ impl Proof {
         println!("concat");
         self.strings -= 1;
     }
-    /// Pushes `[[head]tail]` built from existing strings, returning its position
+    /// Pushes `[head tail]` built from existing strings, returning its position
     fn cons_string(&mut self, head: usize, tail: usize) -> usize {
-        self.constant("[[");
+        self.constant("[");
         self.dup_string(head);
         self.concat();
-        self.constant("]");
+        self.constant(" ");
         self.concat();
         self.dup_string(tail);
         self.concat();
