@@ -1,0 +1,9 @@
+apply AlphaA
+constant a
+apply IdentAlpha
+apply AlphaB
+constant a
+constant b
+show
+apply IdentCons
+show
