@@ -63,6 +63,8 @@ In a loose order, the goals I have in mind here are
 
 1. Develop a few more theories
     - the not-eq theory
+    - the string theory, supporting effective escapes
+    - the list theory (for indexing, mainly)
     - the regex theory
     - the constant theory (effectively a subset of the regex theory without alternatives)
     - the cfg theory
@@ -72,12 +74,14 @@ In a loose order, the goals I have in mind here are
       (Equality will have to be a little savvy about traversing the tree, keeping nodes in lockstep
        to discover new equalities on substrings that need to go in the union find)
       Check that this is effective/make any necessary tweaks to the proof format
-    - make the not-eq, constant and regex theories primitive
+    - make the string, list, not-eq, constant and regex theories primitive
 3. Expand the preprocessor
     - Add variable definitions, expanding to a string with a particular fixed predicate on them
     - sugar for ebnf definitions translating into standard rules
     - At a stretch, also implement the "contextual variables": Picking the right parse rules in cases like
       `cx |- e1 : a -> b ==> cx |- e2 : a ==> cx |- e1 e2 : b`: We need `e2` to be an (Atom | Lam)
+    - add a file concatenation directive
+    - add simple namespaces + includes so that collisions aren't such a hassle
 4. Self host
     - define the judgement that a string is valid within a ProofLang theory
       (My understanding of why this is sound is that the strings make the transformation finite: To grow

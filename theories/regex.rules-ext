@@ -1,0 +1,28 @@
+// Regex ::= Regex Regex | Regex "|" Regex | "(" Regex ")" | Literal | "Empty" | "Fail" | "Many" Regex
+Escaped 
+Byte c ==> Neq " c ==> Neq \ c => Escaped s ==> Escaped sc
+Byte c ==> Escaped s ==> Escaped s\"
+Byte c ==> Escaped s ==> Escaped s\\
+// we also need an escape for `==>`
+Byte c ==> Escaped s ==> Escaped s\I
+Escaped s ==> String "s"
+
+String: String s => RegexAtom s
+Lit: Alpha r => RegexAtom r
+Kleene: RegexAtom a => RegexAtom a*
+RegexAt: RegexAtom a => RegexCons a
+Seq: RegexCons #s => RegexCons #s2 => RegexCons #s#s2
+RegexCons: RegexCons a => Regex a
+Alt: RegexCons a => RegexCons b => Regex a|b
+Eps: RegexAtom @eps
+Fail: RegexAtom @fail
+Parens: Regex r => RegexAtom (r)
+
+MatchString: String s ==> s in s
+MatchLit: Alpha r ==> "r" in r
+MatchKleeneNil: RegexAtom r ==> "" in r*
+MatchKleeneCons: "s" in r* ==> "s2" in r ==> "#s#s2" in r*
+MatchSeq: "s" in r1 ==> "s2" in r2 ==> "#s#s2" in #r1#r2
+MatchAlt: RegexCons r => RegexCons r2 => s in r ==> s in r|r2
+MatchParens: s in r => s in (r)
+MatchEps: "" in @eps
