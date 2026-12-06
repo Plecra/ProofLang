@@ -115,6 +115,6 @@ type T['m := U] = V ==> ?n@T['m := U] = ?n@V
 x :: T ==> y :: U ==> z :: T
   ==> |- neq xT y
   ==> type T['m := U] = V
-  ==> |- neq n@V y ==> |- fresh n@V eU 
-  ==> (\xT. eU)['m := U] = (\z. eU[x := z]['m := U])
+  ==> |- neq n@V y ==> |- fresh n@T eU 
+  ==> (\xT. eU)['m := U] = (\n@V. eU[xT := n@V]['m := U])
 (f#op e_T)['n := U] = (f['n := U]#op e_T['n := U])
