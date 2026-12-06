@@ -1,3 +1,12 @@
+// the sections in this file implement a collection of necessary elements
+// of the definition of the hol theory
+// - grammar
+//   - function grammar
+//   - bool grammar
+// - context axioms
+// - HOL axioms
+// - fresh variable condition
+// - definition of substitution
 var T U
 float T :: Type
 float U :: Type
@@ -23,14 +32,14 @@ float infix #op
 
 (Fun T U) :: Type
 
-
+// -- Grammar of functions --
 Var n@T
 n@T :: T
 ?x :: T
 (\x. e_U) :: (Fun T U)
 (f e_T) :: U
 
-
+// -- Grammar of booleans --
 Bool :: Type
 // some critical syntax sugar for making the axioms legible
 // not literally necessary for the foundations, but if we read
@@ -46,10 +55,13 @@ Bool :: Type
 (e1_T = e2_T) :: Bool
 (e1_T = e2_T) ==> ((?=@(Fun T (Fun T Bool)) e_T) e2_T)
 
+// Fundamental rule of inference, and the SK axioms, allowing us
+// to manipulate the context
 (a -> b) ==> a ==> b
 a -> (b -> a)
 (a -> (b -> c)) -> ((b -> a) -> (a -> c))
 
+// -- HOL axioms --
 (a = b) -> (a -> b)
 // this is deduct_antisym_rule
 (a -> b) -> ((b -> a) -> a = b)  
@@ -65,6 +77,7 @@ infix
 infix  ->
 infix  =
 
+// -- Substitution evaluation --
 |- neq [x] [y] ==> |- fresh x y
 |- fresh x (\x. e_U)
 |- fresh x e_T ==> fresh x (\y. e_U)
