@@ -85,7 +85,7 @@ f2 :: (Fun T U) ==> (f = f2) -> ((e_T = e2_T) -> ((f e_T = f2 e2_T)))
 // We base the definition on substitution to avoid redundancy. we *can* alternatively
 // use an indexed definition of syntactic equality that tracks the related binders.
 // again I've chosen this particular rule mainly for aesthetic reasons
-x :: T ==> y :: T ==> |- fresh y (\x. e_U) ==> e_U[x := y] = e2_U ==> (\x. e_U) = (\y. e2_U)
+y :: T ==> |- fresh y (\xT. e_U) ==> (\xT. e_U) = (\y. e_U[xT := y])
 ((\x. e) x) = e
 a ==> a[n@T := e_T]
 a['n := T] = b ==> a ==> b
