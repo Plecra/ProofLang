@@ -52,8 +52,9 @@ Bool :: Type
 // desugaring in our ability to trust the kernel
 (s) :: Bool ==> s ==> (s)
 (a -> b) :: Bool
-(forall x. b) ==> (?forall@(Fun (Fun T Bool) Bool) (\x. b))
 (a -> b) ==> ((?->@(Fun Bool (Fun Bool Bool)) a) b)
+(forall x. b) :: Bool
+(forall xT. b) ==> (?forall@(Fun (Fun T Bool) Bool) (\xT. b))
 // defining these as equalities might actually just about work:
 // the kernel can reason over the congruence rules for lam/app,
 // bootstrapping with literal `(x = y)` terms, and lowering to the
