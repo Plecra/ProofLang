@@ -19,8 +19,7 @@ pub type Theory<'a> = Vec<Rule<'a>>;
 ```
 
 A rule has N parameters, M premises, and a conclusion. Here's an example,
-from [`theories/stlc.rules-ext`], stating the congruence of parenthesized expressions
-under reduction.
+from [`theories/stlc.rules-ext`], stating the reduction rule for parenthesized expressions.
 
 It has two parameters `#0` and `#1`, and a premise. If #0 reduces to #1, then
 `( #0 )` reduces to `( #1 )`
