@@ -1,0 +1,81 @@
+var T U
+float T :: Type
+float U :: Type
+
+var e_T e1_T e2_T e3_T e_U f n x xT
+float e_T :: T
+float e1_T :: T
+float e2_T :: T
+float e3_T :: T
+float e_U :: U
+float f :: (Fun T U)
+float Ident n
+float Var x
+float Var xT
+float xT :: T
+
+var a b s
+float a :: Bool
+float b :: Bool
+
+var #op
+float infix #op
+
+(Fun T U) :: Type
+
+
+Var n@T
+n@T :: T
+?x :: T
+(\x. e_U) :: (Fun T U)
+(f e_T) :: U
+
+
+Bool :: Type
+// some critical syntax sugar for making the axioms legible
+// not literally necessary for the foundations, but if we read
+// a 'sugared' version of the axioms we'd implicitly be including that
+// desugaring in our ability to trust the kernel
+(s) :: Bool ==> s ==> (s)
+(a -> b) :: Bool
+(a -> b) ==> ((?->@(Fun Bool (Fun Bool Bool)) a) b)
+// defining these as equalities might actually just about work:
+// the kernel can reason over the congruence rules for lam/app,
+// bootstrapping with literal `(x = y)` terms, and lowering to the
+// constant later
+(e1_T = e2_T) :: Bool
+(e1_T = e2_T) ==> ((?=@(Fun T (Fun T Bool)) e_T) e2_T)
+
+(a -> b) ==> a ==> b
+a -> (b -> a)
+(a -> (b -> c)) -> ((b -> a) -> (a -> c))
+
+(a = b) -> (a -> b)
+// this is deduct_antisym_rule
+(a -> b) -> ((b -> a) -> a = b)  
+e_T = e_T
+(e_T = e2_T) -> ((e2_T = e3_T) -> (e_T = e3_T))
+f2 :: (Fun T U) ==> (f = f2) -> ((e_T = e2_T) -> ((f e_T = f2 e2_T)))
+(e_U = e2_U) -> ((\n@T. e_U) = (\n@T. e_U))
+((\x. e) x) = e
+a ==> a[n@T := e_T]
+
+// the application rule needs to be duplicated
+infix 
+infix  ->
+infix  =
+
+|- neq [x] [y] ==> |- fresh x y
+|- fresh x (\x. e_U)
+|- fresh x e_T ==> fresh x (\y. e_U)
+|- fresh x f ==> |- fresh x e_T ==> |- fresh x (f#op e_T)
+
+eT[x := eU] :: T
+x[x := e_T] = e_T
+|- neq [x] [y] ==> x[y := eT] = x
+(fun x => B)[x := eT] = (fun x => B)
+x :: T ==> y :: U ==> z :: T
+  ==> |- neq x y
+  ==> |- neq z y ==> |- fresh z eU ==> |- fresh z eV
+  ==> (\x. eU)[y := eV] = (\z. eU[x := z][y := eV])
+(f#op e_T)[x := eU] = (f[x := eU]#op e_T[x := eU])
