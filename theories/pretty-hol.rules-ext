@@ -87,8 +87,9 @@ f2 :: (Fun T U) ==> (f = f2) -> ((e_T = e2_T) -> ((f e_T = f2 e2_T)))
 // again I've chosen this particular rule mainly for aesthetic reasons
 y :: T ==> |- fresh y (\xT. e_U) ==> (\xT. e_U) = (\y. e_U[xT := y])
 ((\x. e) x) = e
-a ==> a[n@T := e_T]
+a ==> a[xT := e_T]
 a['n := T] = b ==> a ==> b
+
 // the application rule needs to be duplicated
 infix 
 infix  ->
@@ -110,12 +111,16 @@ x :: T ==> y :: U ==> z :: T
   ==> (\x. eU)[y := eV] = (\z. eU[x := z][y := eV])
 (f#op e_T)[x := eU] = (f[x := eU]#op e_T[x := eU])
 
-// havent entirely thought this through but here's type substitution too
-// capture avoidance on lambdas is a bit odd
-// eT['n := U] :: T['n := U]
 type 'm['m := U] = U
-type a['m := U] = a' ==> type b['m := U] = b' ==> type (Fun a b)['m := U] = (Fun T' U')
+type a['m := U] = a' ==> type b['m := U] = b' ==> type (Fun a b)['m := U] = (Fun a' b')
 type Bool['n := U] = Bool
+
+// fixme: can we actually give a type to type substitution terms?
+//        I think it might be consistent to simply replace in the type of the target
+//        expression.
+//        If not, this needs to shift to a metatheory relation instead of using
+//        object eq
+// eT['n := U] :: T['n := U]
 type T['m := U] = V ==> n@T['m := U] = n@V
 type T['m := U] = V ==> ?n@T['m := U] = ?n@V
 type T['m := U] = V ==> |- neq n@V y ==> |- fresh n@T eU 
