@@ -74,12 +74,17 @@ a ==> (forall x, a)
 (a = b) -> (a -> b)
 // this is deduct_antisym_rule
 (a -> b) -> ((b -> a) -> a = b)
-// fixme: Need to add alpha equivalence
 e_T = e_T
 (e_T = e2_T) -> ((e2_T = e3_T) -> (e_T = e3_T))
 f2 :: (Fun T U) ==> (f = f2) -> ((e_T = e2_T) -> ((f e_T = f2 e2_T)))
-// fixme: This premise must be universally quantified over n@T
 (forall x. e_U = e2_U) -> ((\x. e_U) = (\x. e2_U))
+// alpha equivalence. We state this as an inference rule to keep `abs`
+// a simple useful form for the object logic. I expect they could be blended
+// if we wished
+// We base the definition on substitution to avoid redundancy. we *can* alternatively
+// use an indexed definition of syntactic equality that tracks the related binders.
+// again I've chosen this particular rule mainly for aesthetic reasons
+x :: T ==> y :: T ==> |- fresh y (\x. e_U) ==> e_U[x := y] = e2_U ==> (\x. e_U) = (\y. e2_U)
 ((\x. e) x) = e
 a ==> a[n@T := e_T]
 a['n := T] = b ==> a ==> b
@@ -112,9 +117,6 @@ type a['m := U] = a' ==> type b['m := U] = b' ==> type (Fun a b)['m := U] = (Fun
 type Bool['n := U] = Bool
 type T['m := U] = V ==> n@T['m := U] = n@V
 type T['m := U] = V ==> ?n@T['m := U] = ?n@V
-x :: T ==> y :: U ==> z :: T
-  ==> |- neq xT y
-  ==> type T['m := U] = V
-  ==> |- neq n@V y ==> |- fresh n@T eU 
+type T['m := U] = V ==> |- neq n@V y ==> |- fresh n@T eU 
   ==> (\xT. eU)['m := U] = (\n@V. eU[xT := n@V]['m := U])
 (f#op e_T)['n := U] = (f['n := U]#op e_T['n := U])
