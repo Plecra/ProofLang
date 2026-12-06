@@ -64,16 +64,18 @@ Bool :: Type
 // to manipulate the context
 (a -> b) ==> a ==> b
 a -> (b -> a)
-(a -> (b -> c)) -> ((b -> a) -> (a -> c))
+(a -> (b -> c)) -> ((a -> b) -> (a -> c))
 
 // -- HOL axioms --
 (a = b) -> (a -> b)
 // this is deduct_antisym_rule
-(a -> b) -> ((b -> a) -> a = b)  
+(a -> b) -> ((b -> a) -> a = b)
+// fixme: Need to add alpha equivalence
 e_T = e_T
 (e_T = e2_T) -> ((e2_T = e3_T) -> (e_T = e3_T))
 f2 :: (Fun T U) ==> (f = f2) -> ((e_T = e2_T) -> ((f e_T = f2 e2_T)))
-(e_U = e2_U) -> ((\n@T. e_U) = (\n@T. e_U))
+// fixme: This premise must be universally quantified over n@T
+(e_U = e2_U) -> ((\n@T. e_U) = (\n@T. e2_U))
 ((\x. e) x) = e
 a ==> a[n@T := e_T]
 a['n := T] = b ==> a ==> b
