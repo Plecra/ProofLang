@@ -52,6 +52,7 @@ Bool :: Type
 // desugaring in our ability to trust the kernel
 (s) :: Bool ==> s ==> (s)
 (a -> b) :: Bool
+(forall x. b) ==> (?forall@(Fun (Fun T Bool) Bool) (\x. b))
 (a -> b) ==> ((?->@(Fun Bool (Fun Bool Bool)) a) b)
 // defining these as equalities might actually just about work:
 // the kernel can reason over the congruence rules for lam/app,
@@ -65,6 +66,9 @@ Bool :: Type
 (a -> b) ==> a ==> b
 a -> (b -> a)
 (a -> (b -> c)) -> ((a -> b) -> (a -> c))
+a ==> (forall x, a)
+|- fresh x a ==> (forall x, (a -> b)) ==> (a -> (forall x, b))
+(forall x. a) -> a
 
 // -- HOL axioms --
 (a = b) -> (a -> b)
@@ -75,7 +79,7 @@ e_T = e_T
 (e_T = e2_T) -> ((e2_T = e3_T) -> (e_T = e3_T))
 f2 :: (Fun T U) ==> (f = f2) -> ((e_T = e2_T) -> ((f e_T = f2 e2_T)))
 // fixme: This premise must be universally quantified over n@T
-(e_U = e2_U) -> ((\n@T. e_U) = (\n@T. e2_U))
+(forall x. e_U = e2_U) -> ((\x. e_U) = (\x. e2_U))
 ((\x. e) x) = e
 a ==> a[n@T := e_T]
 a['n := T] = b ==> a ==> b
