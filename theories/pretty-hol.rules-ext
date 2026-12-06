@@ -7,11 +7,14 @@
 // - HOL axioms
 // - fresh variable condition
 // - definition of substitution
-var T U
+var T U T' U' V
 float T :: Type
 float U :: Type
+float T' :: Type
+float U' :: Type
+float V :: Type
 
-var e_T e1_T e2_T e3_T e_U f n x xT
+var e_T e1_T e2_T e3_T e_U f n m x xT
 float e_T :: T
 float e1_T :: T
 float e2_T :: T
@@ -19,6 +22,7 @@ float e3_T :: T
 float e_U :: U
 float f :: (Fun T U)
 float Ident n
+float Ident m
 float Var x
 float Var xT
 float xT :: T
@@ -30,6 +34,7 @@ float b :: Bool
 var #op
 float infix #op
 
+'n :: Type
 (Fun T U) :: Type
 
 // -- Grammar of functions --
@@ -71,7 +76,7 @@ f2 :: (Fun T U) ==> (f = f2) -> ((e_T = e2_T) -> ((f e_T = f2 e2_T)))
 (e_U = e2_U) -> ((\n@T. e_U) = (\n@T. e_U))
 ((\x. e) x) = e
 a ==> a[n@T := e_T]
-
+a['n := T] = b ==> a ==> b
 // the application rule needs to be duplicated
 infix 
 infix  ->
@@ -92,3 +97,18 @@ x :: T ==> y :: U ==> z :: T
   ==> |- neq z y ==> |- fresh z eU ==> |- fresh z eV
   ==> (\x. eU)[y := eV] = (\z. eU[x := z][y := eV])
 (f#op e_T)[x := eU] = (f[x := eU]#op e_T[x := eU])
+
+// havent entirely thought this through but here's type substitution too
+// capture avoidance on lambdas is a bit odd
+// eT['n := U] :: T['n := U]
+type 'm['m := U] = U
+type a['m := U] = a' ==> type b['m := U] = b' ==> type (Fun a b)['m := U] = (Fun T' U')
+type Bool['n := U] = Bool
+type T['m := U] = V ==> n@T['m := U] = n@V
+type T['m := U] = V ==> ?n@T['m := U] = ?n@V
+x :: T ==> y :: U ==> z :: T
+  ==> |- neq xT y
+  ==> type T['m := U] = V
+  ==> |- neq n@V y ==> |- fresh n@V eU 
+  ==> (\xT. eU)['m := U] = (\z. eU[x := z]['m := U])
+(f#op e_T)['n := U] = (f['n := U]#op e_T['n := U])
