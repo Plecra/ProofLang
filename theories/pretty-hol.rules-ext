@@ -51,14 +51,15 @@ Bool :: Type
 // a 'sugared' version of the axioms we'd implicitly be including that
 // desugaring in our ability to trust the kernel
 (s) :: Bool ==> s ==> (s)
-(a -> b) :: Bool
-(a -> b) ==> ((?->@(Fun Bool (Fun Bool Bool)) a) b)
-(forall x. b) :: Bool
-(forall xT. b) ==> (?forall@(Fun (Fun T Bool) Bool) (\xT. b))
+
 // defining these as equalities might actually just about work:
 // the kernel can reason over the congruence rules for lam/app,
 // bootstrapping with literal `(x = y)` terms, and lowering to the
 // constant later
+(a -> b) :: Bool
+(a -> b) ==> ((?->@(Fun Bool (Fun Bool Bool)) a) b)
+(forall x. b) :: Bool
+(forall xT. b) ==> (?forall@(Fun (Fun T Bool) Bool) (\xT. b))
 (e1_T = e2_T) :: Bool
 (e1_T = e2_T) ==> ((?=@(Fun T (Fun T Bool)) e_T) e2_T)
 
@@ -68,12 +69,17 @@ Bool :: Type
 a -> (b -> a)
 (a -> (b -> c)) -> ((a -> b) -> (a -> c))
 a ==> (forall x, a)
+// I think this needs to be an object logic implication, we
+// want to apply it within contexts. However it's unclear
+// whether we could derive that after proving the equivalence with
+// `(\x. True) = (\x. a)`
+// (Notably, hilbert style universal quantification does typically take
+// it as implication)
 |- fresh x a ==> (forall x, (a -> b)) ==> (a -> (forall x, b))
 (forall x. a) -> a
 
 // -- HOL axioms --
 (a = b) -> (a -> b)
-// this is deduct_antisym_rule
 (a -> b) -> ((b -> a) -> a = b)
 e_T = e_T
 (e_T = e2_T) -> ((e2_T = e3_T) -> (e_T = e3_T))
