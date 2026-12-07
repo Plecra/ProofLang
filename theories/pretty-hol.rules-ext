@@ -46,7 +46,7 @@ Ident.head: Alpha c ==> Ident c
 // -- Grammar of functions --
 Var.intro: Var n@T
 Expr.Var: n@T :: T
-Expr.Const: ?x :: T
+Expr.Const: ?xT :: T
 Expr.Lam: (\xT. eU) :: (Fun T U)
 Expr.App: (f eT) :: U
 
@@ -74,7 +74,7 @@ eq.def: (e1_T = e2_T) ==> ((?=@(Fun T (Fun T Bool)) e1_T) e2_T)
 mp: (a -> b) ==> a ==> b
 weakening: a -> (b -> a)
 contraction: (a -> (b -> c)) -> ((a -> b) -> (a -> c))
-forall.gen: a ==> (forall x, a)
+forall.gen: a ==> (forall x. a)
 // I think this needs to be an object logic implication, we
 // want to apply it within contexts. However it's unclear
 // whether we could derive that after proving the equivalence with
@@ -90,7 +90,7 @@ eq.intro-bool: (a -> b) -> ((b -> a) -> a = b)
 eq.refl: eT = eT
 eq.trans: (e1_T = e2_T) -> ((e2_T = e3_T) -> (e1_T = e3_T))
 eq.app-cong: f2 :: (Fun T U) ==> (f = f2) -> ((e1_T = e2_T) -> ((f e1_T = f2 e2_T)))
-eq.lam-cong: (forall x. e1_U = e2_U) -> ((\x. e1_U) = (\x. e1_U))
+eq.lam-cong: (forall x. e1_U = e2_U) -> ((\x. e1_U) = (\x. e2_U))
 // alpha equivalence. We state this as an inference rule to keep `abs`
 // a simple useful form for the object logic. I expect they could be blended
 // if we wished
