@@ -8,14 +8,14 @@
 
 pub mod parser;
 #[derive(Debug, Clone)]
-pub struct Rule<'a> {
-    pub premises: Vec<&'a str>,
-    pub conclusion: &'a str,
+pub struct Rule {
+    pub premises: Vec<String>,
+    pub conclusion: String,
 }
-pub type Theory<'a> = Vec<Rule<'a>>;
+pub type Theory = Vec<Rule>;
 #[derive(Debug, Clone)]
 pub struct Interpreter<'a> {
-    theory: &'a [Rule<'a>],
+    theory: &'a [Rule],
     stack: Vec<String>,
 }
 #[derive(Debug, Clone)]
@@ -29,7 +29,7 @@ pub enum Error {
     },
 }
 impl<'a> Interpreter<'a> {
-    pub fn new(theory: &'a [Rule<'a>]) -> Self {
+    pub fn new(theory: &'a [Rule]) -> Self {
         Self {
             theory,
             stack: vec![],
@@ -40,7 +40,7 @@ impl<'a> Interpreter<'a> {
     }
     pub fn apply(&mut self, n: u32, params: &[String]) -> Result<(), Error> {
         let rule = self.theory.get(n as usize).ok_or(Error::MissingRule(n))?;
-        for &premise in rule.premises.iter().rev() {
+        for premise in rule.premises.iter().rev() {
             let thm = self.stack.pop().ok_or(Error::StackUnderflow)?;
             let req = inst(premise, params)?;
             if req != thm {
@@ -50,7 +50,7 @@ impl<'a> Interpreter<'a> {
                 });
             }
         }
-        self.stack.push(inst(rule.conclusion, params)?);
+        self.stack.push(inst(&rule.conclusion, params)?);
         Ok(())
     }
     pub fn dup(&mut self, n: u32) -> Result<(), Error> {
@@ -79,11 +79,17 @@ fn inst(judgement: &str, stack: &[String]) -> Result<String, Error> {
         if let [b'#', n, ..] = judgement.as_bytes()[i..]
             && n.is_ascii_digit()
         {
-            let n = n - b'0';
+            i += 2;
+            let mut n = n - b'0';
+            if let [m, ..] = judgement.as_bytes()[i..]
+                && n.is_ascii_digit()
+            {
+                i += 1;
+                n = n * 10 + (m - b'0');
+            }
             let s = stack.get(n as usize).ok_or(Error::BadParamReference(n))?;
             result.push_str(&judgement[written..i]);
             result.push_str(s);
-            i += 2;
             written = i;
             continue;
         }

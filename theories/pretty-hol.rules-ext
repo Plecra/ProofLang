@@ -7,119 +7,126 @@
 // - HOL axioms
 // - fresh variable condition
 // - definition of substitution
-var T U T' U' V
-float T :: Type
-float U :: Type
-float T' :: Type
-float U' :: Type
-float V :: Type
+Alpha.a: Alpha a
+Alpha.b: Alpha b
+Alpha.c: Alpha c
+var T U V
+where T: T :: Type
+where U: U :: Type
+where V: V :: Type
 
-var e_T e1_T e2_T e3_T e_U f n m x xT
-float e_T :: T
-float e1_T :: T
-float e2_T :: T
-float e3_T :: T
-float e_U :: U
-float f :: (Fun T U)
-float Ident n
-float Ident m
-float Var x
-float Var xT
-float xT :: T
+var eT e1_T e2_T e3_T eU e1_U e2_U f n m x y xT
+where eT: eT :: T
+where e1_T: e1_T :: T
+where e2_T: e2_T :: T 
+where e3_T: e3_T :: T
+where eU: eU :: U
+where e1_U: e1_U :: U
+where e2_U: e2_U :: U
+where f: f :: (Fun T U)
+where n: Ident n
+where m: Ident m
+where x: Var x
+where y: Var y
+where xT: Var xT
+where xT: xT :: T
 
-var a b s
-float a :: Bool
-float b :: Bool
+var a b s c
+where a: a :: Bool
+where b: b :: Bool
 
 var #op
-float infix #op
+where #op: infix #op
 
-'n :: Type
-(Fun T U) :: Type
+Type.Var: 'n :: Type
+Type.Fun: (Fun T U) :: Type
+
+Ident.head: Alpha c ==> Ident c
 
 // -- Grammar of functions --
-Var n@T
-n@T :: T
-?x :: T
-(\x. e_U) :: (Fun T U)
-(f e_T) :: U
+Var.intro: Var n@T
+Expr.Var: n@T :: T
+Expr.Const: ?x :: T
+Expr.Lam: (\xT. eU) :: (Fun T U)
+Expr.App: (f eT) :: U
 
 // -- Grammar of booleans --
-Bool :: Type
+Type.Bool: Bool :: Type
 // some critical syntax sugar for making the axioms legible
 // not literally necessary for the foundations, but if we read
 // a 'sugared' version of the axioms we'd implicitly be including that
 // desugaring in our ability to trust the kernel
-(s) :: Bool ==> s ==> (s)
+Infer.paren: (s) :: Bool ==> s ==> (s)
 
 // defining these as equalities might actually just about work:
 // the kernel can reason over the congruence rules for lam/app,
 // bootstrapping with literal `(x = y)` terms, and lowering to the
 // constant later
-(a -> b) :: Bool
-(a -> b) ==> ((?->@(Fun Bool (Fun Bool Bool)) a) b)
-(forall x. b) :: Bool
-(forall xT. b) ==> (?forall@(Fun (Fun T Bool) Bool) (\xT. b))
-(e1_T = e2_T) :: Bool
-(e1_T = e2_T) ==> ((?=@(Fun T (Fun T Bool)) e_T) e2_T)
+Expr.imp: (a -> b) :: Bool
+imp.def: (a -> b) ==> ((?->@(Fun Bool (Fun Bool Bool)) a) b)
+Expr.forall: (forall x. b) :: Bool
+forall.def: (forall xT. b) ==> (?forall@(Fun (Fun T Bool) Bool) (\xT. b))
+Expr.eq: (e1_T = e2_T) :: Bool
+eq.def: (e1_T = e2_T) ==> ((?=@(Fun T (Fun T Bool)) e1_T) e2_T)
 
 // Fundamental rule of inference, and the SK axioms, allowing us
 // to manipulate the context
-(a -> b) ==> a ==> b
-a -> (b -> a)
-(a -> (b -> c)) -> ((a -> b) -> (a -> c))
-a ==> (forall x, a)
+mp: (a -> b) ==> a ==> b
+weakening: a -> (b -> a)
+contraction: (a -> (b -> c)) -> ((a -> b) -> (a -> c))
+forall.gen: a ==> (forall x, a)
 // I think this needs to be an object logic implication, we
 // want to apply it within contexts. However it's unclear
 // whether we could derive that after proving the equivalence with
 // `(\x. True) = (\x. a)`
 // (Notably, hilbert style universal quantification does typically take
 // it as implication)
-|- fresh x a ==> (forall x, (a -> b)) ==> (a -> (forall x, b))
-(forall x. a) -> a
+forall.dist: |- fresh x a ==> (forall x, (a -> b)) ==> (a -> (forall x, b))
+forall.inst: (forall x. a) -> a
 
 // -- HOL axioms --
-(a = b) -> (a -> b)
-(a -> b) -> ((b -> a) -> a = b)
-e_T = e_T
-(e_T = e2_T) -> ((e2_T = e3_T) -> (e_T = e3_T))
-f2 :: (Fun T U) ==> (f = f2) -> ((e_T = e2_T) -> ((f e_T = f2 e2_T)))
-(forall x. e_U = e2_U) -> ((\x. e_U) = (\x. e2_U))
+eq.mp: (a = b) -> (a -> b)
+eq.intro-bool: (a -> b) -> ((b -> a) -> a = b)
+eq.refl: eT = eT
+eq.trans: (e1_T = e2_T) -> ((e2_T = e3_T) -> (e1_T = e3_T))
+eq.app-cong: f2 :: (Fun T U) ==> (f = f2) -> ((e1_T = e2_T) -> ((f e1_T = f2 e2_T)))
+eq.lam-cong: (forall x. e1_U = e2_U) -> ((\x. e1_U) = (\x. e1_U))
 // alpha equivalence. We state this as an inference rule to keep `abs`
 // a simple useful form for the object logic. I expect they could be blended
 // if we wished
 // We base the definition on substitution to avoid redundancy. we *can* alternatively
 // use an indexed definition of syntactic equality that tracks the related binders.
 // again I've chosen this particular rule mainly for aesthetic reasons
-y :: T ==> |- fresh y (\xT. e_U) ==> (\xT. e_U) = (\y. e_U[xT := y])
-((\x. e) x) = e
-a ==> a[xT := e_T]
-a['n := T] = b ==> a ==> b
+eq.alpha: y :: T ==> |- fresh y (\xT. eU) ==> (\xT. eU) = (\y. eU[xT := y])
+eq.beta: ((\x. eT) x) = eT
+inst: a ==> a[xT := eT]
+ty-inst: a['n := T] = b ==> a ==> b
 
 // the application rule needs to be duplicated
-infix 
-infix  ->
-infix  =
+infix.app: infix 
+infix.imp: infix  ->
+infix.eq: infix  =
 
 // -- Substitution evaluation --
-|- neq [x] [y] ==> |- fresh x y
-|- fresh x (\x. e_U)
-|- fresh x e_T ==> fresh x (\y. e_U)
-|- fresh x f ==> |- fresh x e_T ==> |- fresh x (f#op e_T)
+fresh.var-neq: |- neq [x] [y] ==> |- fresh x y
+fresh.lam-eq: |- fresh x (\x. eU)
+fresh.lam-neq: |- fresh x eT ==> fresh x (\y. eT)
+fresh.op: |- fresh x f ==> |- fresh x eT ==> |- fresh x (f#op eT)
 
-eT[x := eU] :: T
-x[x := e_T] = e_T
-|- neq [x] [y] ==> x[y := eT] = x
-(fun x => B)[x := eT] = (fun x => B)
-x :: T ==> y :: U ==> z :: T
+Expr.subst: eU[xT := eT] :: U
+subst.var-eq: xT[xT := eT] = eT
+subst.var-neq: |- neq [x] [y] ==> x[y := eT] = x
+subst.const: ?y[xT := eT] = ?y
+subst.lam-eq: (\xT. B)[xT := eT] = (\xT. B)
+subst.lam-neq: x :: T ==> y :: U ==> z :: T
   ==> |- neq x y
   ==> |- neq z y ==> |- fresh z eU ==> |- fresh z eV
   ==> (\x. eU)[y := eV] = (\z. eU[x := z][y := eV])
-(f#op e_T)[x := eU] = (f[x := eU]#op e_T[x := eU])
+subst.op: (f#op eT)[x := eU] = (f[x := eU]#op eT[x := eU])
 
-type 'm['m := U] = U
-type a['m := U] = a' ==> type b['m := U] = b' ==> type (Fun a b)['m := U] = (Fun a' b')
-type Bool['n := U] = Bool
+subst-ty.var: type 'm['m := U] = U
+subst-ty.fun: type a['m := U] = a' ==> type b['m := U] = b' ==> type (Fun a b)['m := U] = (Fun a' b')
+subst-ty.bool: type Bool['n := U] = Bool
 
 // fixme: can we actually give a type to type substitution terms?
 //        I think it might be consistent to simply replace in the type of the target
@@ -127,8 +134,8 @@ type Bool['n := U] = Bool
 //        If not, this needs to shift to a metatheory relation instead of using
 //        object eq
 // eT['n := U] :: T['n := U]
-type T['m := U] = V ==> n@T['m := U] = n@V
-type T['m := U] = V ==> ?n@T['m := U] = ?n@V
-type T['m := U] = V ==> |- neq n@V y ==> |- fresh n@T eU 
+subst-ty-in-expr.var: type T['m := U] = V ==> n@T['m := U] = n@V
+subst-ty-in-expr.const: type T['m := U] = V ==> ?n@T['m := U] = ?n@V
+subst-ty-in-expr.lam: type T['m := U] = V ==> |- neq n@V y ==> |- fresh n@T eU 
   ==> (\xT. eU)['m := U] = (\n@V. eU[xT := n@V]['m := U])
-(f#op e_T)['n := U] = (f['n := U]#op e_T['n := U])
+subst-ty-in-expr.op: (f#op eT)['n := U] = (f['n := U]#op eT['n := U])

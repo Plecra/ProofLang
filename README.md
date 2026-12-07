@@ -35,6 +35,20 @@ of the nth parameter (*not* recursively replacing `#n`s within the parameter con
 More premises are stated by connecting more judgements with `==>` arrows. A rule instance can only
 be applied when all of its premises hold, ultimately producing the new theorem.
 
+You can read each theory as a single inductive definition, with constructors for each rule
+and a `String`-typed index, where each constructor has `String`-typed parameters
+that it can concatenate with literals in its definition, and recursive occurences at
+other `String`s.
+
+### Extended syntax
+
+Our surface language for declaring theories adds a few features onto the
+kernel via elaboration.
+
+1. each rule is now declared with a name, which can be used in interactive proofs
+2. `var` declarations introduce a parameter to all subsequent rules which can be referred to by name, and is matched with word boundaries
+3. `where` declarations introduce a premise to all subsequent rules that use its variable
+
 ### Project Structure
 
 The proof kernel is implemented in `crates/kernel`: This is the implementation of ProofLang itself,

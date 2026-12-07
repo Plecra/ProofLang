@@ -1,10 +1,10 @@
 use super::{Rule, Theory};
-fn parse_rule<'a>(line: &'a str) -> Rule<'a> {
-    let mut premises: Vec<&str> = line.split(" ==> ").collect();
+fn parse_rule(line: &str) -> Rule {
+    let mut premises: Vec<_> = line.split(" ==> ").map(|s| s.to_string()).collect();
     let conclusion = premises.pop().expect("split yields >= 1 item");
     Rule(premises, conclusion)
 }
-pub fn parse_theory(source: &str) -> Theory<'_> {
+pub fn parse_theory(source: &str) -> Theory {
     source
         .lines()
         .filter(|l| !(l.starts_with("//") || l.trim().is_empty()))
@@ -12,7 +12,7 @@ pub fn parse_theory(source: &str) -> Theory<'_> {
         .collect()
 }
 #[allow(non_snake_case)]
-fn Rule<'a>(premises: Vec<&'a str>, conclusion: &'a str) -> Rule<'a> {
+fn Rule(premises: Vec<String>, conclusion: String) -> Rule {
     Rule {
         premises,
         conclusion,
