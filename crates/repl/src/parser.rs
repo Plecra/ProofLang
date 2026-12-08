@@ -37,31 +37,16 @@ fn find_vars(vars: &[String], prem: &str) -> Vec<(usize, usize)> {
     }
     result
 }
-fn replace_vars(vars: &[String], prem: &str, mut mentioned: impl FnMut(usize)) -> String {
-    let mut matches = vec![];
-    for (var_i, var) in vars.iter().enumerate() {
-        for (i, _) in prem.match_indices(var) {
-            let end = i + var.len();
-            if ((i == 0) || boundary(prem.as_bytes()[i - 1] as char))
-                && (end == prem.len() || boundary(prem.as_bytes()[end] as char))
-            {
-                matches.push((i, var_i));
-            }
-        }
-    }
-    matches.sort_by_key(|&(i, n)| (i, -(n as isize)));
-    let mut i = 0;
+fn relabel(vars: &[String], text: &str, used: &[usize]) -> String {
     let mut result = String::new();
-    for (match_i, v) in matches {
-        if match_i < i {
-            continue;
-        }
-        result.push_str(&prem[i..match_i]);
-        mentioned(v);
-        result.push_str(&format!("#{}", v));
+    let mut i = 0;
+    for (match_i, v) in find_vars(vars, text) {
+        result.push_str(&text[i..match_i]);
+        let local = used.binary_search(&v).expect("variable was collected as used");
+        result.push_str(&format!("#{}", local));
         i = match_i + vars[v].len();
     }
-    result.push_str(&prem[i..]);
+    result.push_str(&text[i..]);
     result
 }
 pub fn parse_theory(source: &str) -> Result<(TheoryMeta<'_>, Theory), Error> {
@@ -78,6 +63,9 @@ pub fn parse_theory(source: &str) -> Result<(TheoryMeta<'_>, Theory), Error> {
     let mut rules = vec![];
 
     while let Some(line) = lines.next() {
+        // FIXME: This is altogether a very bad implementation of premise
+        //        selection and should be reimplemented with bitsets (and aho-corasick)
+        //        and more sensible representations
         if let Some(var) = line.strip_prefix("var ") {
             cx.variables
                 .extend(var.split_ascii_whitespace().map(|s| s.to_string()));
@@ -101,12 +89,10 @@ pub fn parse_theory(source: &str) -> Result<(TheoryMeta<'_>, Theory), Error> {
                 cx.triggers_constraint[i].insert(n);
             }
             let mut deps = vec![];
-            let premise = replace_vars(&cx.variables, prem, |i| {
-                for &prem in &cx.triggers_constraint[i] {
-                    deps.push(prem);
-                }
-            });
-            cx.premises.push((premise, deps));
+            for (_, i) in find_vars(&cx.variables, prem) {
+                deps.extend(cx.triggers_constraint[i].iter().copied());
+            }
+            cx.premises.push((prem.to_string(), deps));
             continue;
         }
         let (name, follows) =
@@ -118,15 +104,13 @@ pub fn parse_theory(source: &str) -> Result<(TheoryMeta<'_>, Theory), Error> {
                 .then(|| &lines.next().unwrap()[prefix.len()..])
         });
         let mut captured_vars = HashSet::new();
-        let mut explicit_premises: Vec<_> = core::iter::once(follows)
+        let mut explicit_premises: Vec<&str> = core::iter::once(follows)
             .chain(more_lines)
             .flat_map(|s| s.split(" ==> "))
-            .map(|s| {
-                replace_vars(&cx.variables, s, |i| {
-                    captured_vars.insert(i);
-                })
-            })
             .collect();
+        for s in &explicit_premises {
+            captured_vars.extend(find_vars(&cx.variables, s).into_iter().map(|(_, v)| v));
+        }
         let mut deps = HashSet::new();
         let mut todo = vec![];
         
@@ -146,10 +130,21 @@ pub fn parse_theory(source: &str) -> Result<(TheoryMeta<'_>, Theory), Error> {
         let mut relevant_bounds = Vec::from_iter(deps);
         relevant_bounds.sort();
         let conclusion = explicit_premises.pop().expect("split yields >= 1 item");
+        let mut used = captured_vars;
+        for &n in &relevant_bounds {
+            used.extend(find_vars(&cx.variables, &cx.premises[n].0).into_iter().map(|(_, v)| v));
+        }
+        let mut used = Vec::from_iter(used);
+        used.sort();
         let mut premises = Vec::new();
-        premises.extend(relevant_bounds.iter().map(|n| cx.premises[*n].0.clone()));
-        premises.extend(explicit_premises);
-        meta.push((name, cx.variables.len() as u32));
+        premises.extend(
+            relevant_bounds
+                .iter()
+                .map(|&n| relabel(&cx.variables, &cx.premises[n].0, &used)),
+        );
+        premises.extend(explicit_premises.iter().map(|s| relabel(&cx.variables, s, &used)));
+        let conclusion = relabel(&cx.variables, conclusion, &used);
+        meta.push((name, used.len() as u32));
         rules.push(Rule(premises, conclusion));
     }
     Ok((meta, rules))
