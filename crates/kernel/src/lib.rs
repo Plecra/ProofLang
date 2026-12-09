@@ -79,6 +79,7 @@ fn inst(judgement: &str, stack: &[String]) -> Result<String, Error> {
         if let [b'#', n, ..] = judgement.as_bytes()[i..]
             && n.is_ascii_digit()
         {
+            result.push_str(&judgement[written..i]);
             i += 2;
             let mut n = n - b'0';
             if let [m, ..] = judgement.as_bytes()[i..]
@@ -88,7 +89,6 @@ fn inst(judgement: &str, stack: &[String]) -> Result<String, Error> {
                 n = n * 10 + (m - b'0');
             }
             let s = stack.get(n as usize).ok_or(Error::BadParamReference(n))?;
-            result.push_str(&judgement[written..i]);
             result.push_str(s);
             written = i;
             continue;
