@@ -15,7 +15,7 @@ where T: T :: Type
 where U: U :: Type
 where V: V :: Type
 
-var eT e1_T e2_T e3_T eU e1_U e2_U f n m x y xT
+var eT e1_T e2_T e3_T eU e1_U e2_U f n m x y z xT
 where eT: eT :: T
 where e1_T: e1_T :: T
 where e2_T: e2_T :: T 
@@ -28,6 +28,7 @@ where n: Ident n
 where m: Ident m
 where x: Var x
 where y: Var y
+where z: Var z
 where xT: Var xT
 where xT: xT :: T
 
@@ -36,12 +37,14 @@ where a: a :: Bool
 where b: b :: Bool
 
 var #op
+var #C
 where #op: infix #op
 
 Type.Var: 'n :: Type
 Type.Fun: (Fun T U) :: Type
 
 Ident.head: Alpha c ==> Ident c
+Ident.cons: Ident s ==> Alpha #C ==> Ident s#C
 
 // -- Grammar of functions --
 Var.intro: Var n@T

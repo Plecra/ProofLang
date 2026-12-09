@@ -11,14 +11,14 @@ struct RuleContext {
     premises: Vec<(String, Vec<usize>)>,
 }
 fn boundary(c: char) -> bool {
-    !matches!(c, 'a'..='z' | 'A'..='Z' | '_' | '#' | '0'..='9')
+    !matches!(c, 'a'..='z' | 'A'..='Z' | '_' | '0'..='9')
 }
 fn find_vars(vars: &[String], prem: &str) -> Vec<(usize, usize)> {
     let mut matches = vec![];
     for (var_i, var) in vars.iter().enumerate() {
         for (i, _) in prem.match_indices(var) {
             let end = i + var.len();
-            if ((i == 0) || boundary(prem.as_bytes()[i - 1] as char))
+            if ((i == 0) || boundary(prem.as_bytes()[i - 1] as char)|| boundary(prem.as_bytes()[i] as char))
                 && (end == prem.len() || boundary(prem.as_bytes()[end] as char))
             {
                 matches.push((i, var_i));
