@@ -1,5 +1,5 @@
 use std::collections::HashMap;
-mod parser;
+use extended_parser as parser;
 #[derive(Debug, Clone)]
 pub enum Step {
     Apply(u32),
