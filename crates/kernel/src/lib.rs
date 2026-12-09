@@ -27,6 +27,7 @@ pub enum Error {
         proven: String,
         rule_requires: String,
     },
+    OutOfRange,
 }
 impl<'a> Interpreter<'a> {
     pub fn new(theory: &'a [Rule]) -> Self {
@@ -37,6 +38,15 @@ impl<'a> Interpreter<'a> {
     }
     pub fn theorems(&self) -> &[String] {
         &self.stack
+    }
+    pub fn ascii_range(&mut self, start: u8, end: u8, c: u8) -> Result<(), Error> {
+        // Implement the logic to check if the constant is within the ASCII range
+        if c >= start && c <= end {
+            self.stack.push(format!("ascii.InRange {}, {}, {}", start as char, end as char, c as char));
+            Ok(())
+        } else {
+            Err(Error::OutOfRange)
+        }
     }
     pub fn apply(&mut self, n: u32, params: &[String]) -> Result<(), Error> {
         let rule = self.theory.get(n as usize).ok_or(Error::MissingRule(n))?;

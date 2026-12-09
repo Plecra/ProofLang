@@ -11,6 +11,8 @@ pub enum Step {
     DupString(u32),
     KeepString(u32),
 
+    AsciiRange(u8, u8, u8),
+
     Show(Option<u32>),
 }
 pub fn parse_step(
@@ -31,6 +33,13 @@ pub fn parse_step(
         Ok(Step::DupString(n.parse()?))
     } else if let Some(n) = source.strip_prefix("keep_string ") {
         Ok(Step::KeepString(n.parse()?))
+    } else if let Some(n) = source.strip_prefix("ascii_range ") {
+        let mut parts = n.split_whitespace()
+            .map(|a| a.as_bytes().first().copied());
+        let start = parts.next().flatten().ok_or(None)?;
+        let end = parts.next().flatten().ok_or(None)?;
+        let c = parts.next().flatten().ok_or(None)?;
+        Ok(Step::AsciiRange(start, end, c))
     } else if let Some(n) = source.strip_prefix("show") {
         let n = n.trim_start();
         Ok(Step::Show((!n.is_empty()).then(|| n.parse()).transpose()?))
@@ -48,9 +57,7 @@ fn main() {
         .enumerate()
         .map(|(i, (name, _, _))| (*name, i as u32))
         .collect::<HashMap<_, _>>();
-    for (meta, rule) in meta.iter().zip(&theory) {
-        println!("{}: {:?} {:?}", meta.0, rule.premises, rule.conclusion);
-    }
+
     let mut interpreter = kernel::Interpreter::new(&theory);
     let mut strings = vec![];
     for line in std::io::stdin().lines() {
@@ -75,6 +82,9 @@ fn main() {
             }
             Ok(Step::KeepString(n)) => {
                 strings.remove(strings.len() - 1 - n as usize);
+            }
+            Ok(Step::AsciiRange(start, end, c)) => {
+                interpreter.ascii_range(start, end, c).unwrap();
             }
             Ok(Step::Show(n_)) => {
                 let thms = interpreter.theorems();

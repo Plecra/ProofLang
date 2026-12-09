@@ -27,11 +27,11 @@ use std::path::Path;
 /// Boilerplate shared by every generated `Verifier`: the opaque stack-slot
 /// handles, and the primitive ops (`constant`/`concat`/`dup`/`show`) that
 /// aren't declared as rules in the theory file.
-const HEADER: &str = r#"#[derive(Clone, Copy)]
+const HEADER: &str = r#"#[derive(Clone, Copy, Debug)]
 pub struct Proof {
     location: u32,
 }
-#[derive(Clone, Copy)]
+#[derive(Clone, Copy, Debug)]
 pub struct Str {
     location: u32,
 }
@@ -71,6 +71,12 @@ impl Verifier {
     pub fn show_all(&mut self) -> Result<()> {
         writeln!(self.out, "show")?;
         Ok(())
+    }
+    pub fn ascii_range(&mut self, start: u8, end: u8, c: u8) -> Result<Proof> {
+        let location = self.proof_stack;
+        writeln!(self.out, "ascii_range {} {} {}", start as char, end as char, c as char)?;
+        self.proof_stack += 1;
+        Ok(Proof { location })
     }
 "#;
 const FOOTER: &str = "}\n";
