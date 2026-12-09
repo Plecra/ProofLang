@@ -12,6 +12,7 @@ pub enum Step {
     KeepString(u32),
 
     AsciiRange(u8, u8, u8),
+    NeqString,
 
     Show(Option<u32>),
 }
@@ -33,6 +34,8 @@ pub fn parse_step(
         Ok(Step::DupString(n.parse()?))
     } else if let Some(n) = source.strip_prefix("keep_string ") {
         Ok(Step::KeepString(n.parse()?))
+    } else if source == "neq_string" {
+        Ok(Step::NeqString)
     } else if let Some(n) = source.strip_prefix("ascii_range ") {
         let mut parts = n.split_whitespace()
             .map(|a| a.as_bytes().first().copied());
@@ -82,6 +85,10 @@ fn main() {
             }
             Ok(Step::KeepString(n)) => {
                 strings.remove(strings.len() - 1 - n as usize);
+            }
+            Ok(Step::NeqString) => {
+                let (a, b) = strings.pop().zip(strings.pop()).unwrap();
+                interpreter.neq_escaped(&a, &b).unwrap();
             }
             Ok(Step::AsciiRange(start, end, c)) => {
                 interpreter.ascii_range(start, end, c).unwrap();

@@ -69,9 +69,9 @@ Type.Bool: Bool :: Type
 parse.core: atom eT eT
 parse.app: atom eT s1 ==> atom eU s2 ==> atom (eT eU) (s1 s2)
 parse.lam: atom eT s1 ==> atom (\x. eT) (\x. s1)
-parse.eq: atom eT s1 ==> atom eU s2 ==> atom ((?=@(Fun V (Fun V Bool)) eT) eU) (s1 = s2)
-parse.imp: atom eT s1 ==> atom eU s2 ==> atom ((?->@(Fun Bool (Fun Bool Bool)) eT) eU) (s1 -> s2)
-parse.forall: atom eU s1 ==> atom (?forall@(Fun (Fun T Bool) Bool) (\x. eU)) (forall x. s1) 
+parse.eq: atom eT s1 ==> atom eU s2 ==> atom ((?eq@(Fun V (Fun V Bool)) eT) eU) (s1 = s2)
+parse.imp: atom eT s1 ==> atom eU s2 ==> atom ((?imp@(Fun Bool (Fun Bool Bool)) eT) eU) (s1 -> s2)
+parse.forall: atom eU s1 ==> atom (?forall@(Fun (Fun T Bool) Bool) (\x. eU)) (forall x. s1)
 
 desugar: atom a (s1) ==> s1 ==> a
 sugar: atom a (s1) ==> a ==> s1
@@ -116,19 +116,19 @@ infix.imp: infix  ->
 infix.eq: infix  =
 
 // -- Substitution evaluation --
-fresh.var-neq: |- neq [x] [y] ==> |- fresh x y
+fresh.var-neq: |- bytes.neq "x" "y" ==> |- fresh x y
 fresh.lam-eq: |- fresh x (\x. eU)
-fresh.lam-neq: |- fresh x eT ==> fresh x (\y. eT)
+fresh.lam-neq: |- fresh x eT ==> |- fresh x (\y. eT)
 fresh.op: |- fresh x f ==> |- fresh x eT ==> |- fresh x (f#op eT)
 
 Expr.subst: eU[xT := eT] :: U
 subst.var-eq: xT[xT := eT] = eT
-subst.var-neq: |- neq [x] [y] ==> x[y := eT] = x
+subst.var-neq: |- bytes.neq "x" "y" ==> x[y := eT] = x
 subst.const: ?y[xT := eT] = ?y
 subst.lam-eq: (\xT. eU)[xT := eT] = (\xT. eU)
 subst.lam-neq: x :: V ==> y :: U ==> z :: V
-  ==> |- neq x y
-  ==> |- neq z y ==> |- fresh z eT ==> |- fresh z eU
+  ==> |- bytes.neq "x" "y"
+  ==> |- bytes.neq "z" "y" ==> |- fresh z eT ==> |- fresh z eU
   ==> (\x. eT)[y := eU] = (\z. eT[x := z][y := eU])
 subst.op: (f#op eT)[x := eU] = (f[x := eU]#op eT[x := eU])
 
@@ -144,6 +144,6 @@ subst-ty.bool: type Bool['n := U] = Bool
 // eT['n := U] :: T['n := U]
 subst-ty-in-expr.var: type T['m := U] = V ==> n@T['m := U] = n@V
 subst-ty-in-expr.const: type T['m := U] = V ==> ?n@T['m := U] = ?n@V
-subst-ty-in-expr.lam: type T['m := U] = V ==> |- neq n@V y ==> |- fresh n@T eU 
+subst-ty-in-expr.lam: type T['m := U] = V ==> |- bytes.neq "n@V" "y" ==> |- fresh n@T eU 
   ==> (\xT. eU)['m := U] = (\n@V. eU[xT := n@V]['m := U])
 subst-ty-in-expr.op: (f#op eT)['n := U] = (f['n := U]#op eT['n := U])

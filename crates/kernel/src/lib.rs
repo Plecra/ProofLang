@@ -48,6 +48,17 @@ impl<'a> Interpreter<'a> {
             Err(Error::OutOfRange)
         }
     }
+    pub fn neq_escaped(&mut self, a: &str, b: &str) -> Result<(), Error> {
+        if a != b {
+            // "The kernel only implements the neq_escaped rule for bytes that are not escaped
+            //  by rust"
+            // semantically this meant to just be escaping `\` and `"`
+            self.stack.push(format!("|- bytes.neq {:?} {:?}", a, b));
+            Ok(())
+        } else {
+            Err(Error::OutOfRange)
+        }
+    }
     pub fn apply(&mut self, n: u32, params: &[String]) -> Result<(), Error> {
         let rule = self.theory.get(n as usize).ok_or(Error::MissingRule(n))?;
         for premise in rule.premises.iter().rev() {
