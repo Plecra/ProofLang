@@ -1,5 +1,7 @@
 ## ProofLang
 
+*This repo has some llm-generated code in it, in places like the `codegen` crate*
+
 ProofLang is a specialized language for implementing proof kernels. It is intended to be the most mechanically simple transformation that allows us to effectively describe inference rules and valid conclusions.
 
 ProofLang can be viewed as an optimization of Metamath's logic to be checkable
