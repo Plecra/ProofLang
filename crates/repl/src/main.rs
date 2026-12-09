@@ -1,4 +1,3 @@
-
 use std::collections::HashMap;
 mod parser;
 #[derive(Debug, Clone)]
@@ -14,7 +13,10 @@ pub enum Step {
 
     Show(Option<u32>),
 }
-pub fn parse_step(names: &HashMap<&str, u32>, source: &str) -> Result<Step, Option<std::num::ParseIntError>> {
+pub fn parse_step(
+    names: &HashMap<&str, u32>,
+    source: &str,
+) -> Result<Step, Option<std::num::ParseIntError>> {
     if let Some(n) = source.strip_prefix("apply ") {
         Ok(Step::Apply(*names.get(n).ok_or(None)?))
     } else if let Some(n) = source.strip_prefix("dup ") {
@@ -41,7 +43,14 @@ fn main() {
     let theory_file = args.nth(1).expect("missing theory file argument");
     let theory = std::fs::read_to_string(&theory_file).expect("failed to read theory file");
     let (meta, theory) = parser::parse_theory(&theory).expect("failed to parse theory");
-    let names = meta.iter().enumerate().map(|(i, &(name, _))| (name, i as u32)).collect::<HashMap<_, _>>();
+    let names = meta
+        .iter()
+        .enumerate()
+        .map(|(i, &(name, _))| (name, i as u32))
+        .collect::<HashMap<_, _>>();
+    for (meta, rule) in meta.iter().zip(&theory) {
+        println!("{}: {:?} {:?}", meta.0, rule.premises, rule.conclusion);
+    }
     let mut interpreter = kernel::Interpreter::new(&theory);
     let mut strings = vec![];
     for line in std::io::stdin().lines() {
@@ -66,7 +75,7 @@ fn main() {
             }
             Ok(Step::KeepString(n)) => {
                 strings.remove(strings.len() - 1 - n as usize);
-            },
+            }
             Ok(Step::Show(n_)) => {
                 let thms = interpreter.theorems();
                 let n = n_.unwrap_or(thms.len() as u32);
@@ -74,7 +83,6 @@ fn main() {
                     println!("{}: {}", n as usize - i - 1, thm);
                 }
                 if n_.is_none() {
-
                     println!();
                     for (i, s) in strings.iter().enumerate() {
                         println!("{}: {s:?}", strings.len() - i - 1);

@@ -51,7 +51,10 @@ fn main() {
     const FIRST: u8 = 32;
     const LAST: u8 = 126;
     let n = (LAST - FIRST + 1) as usize;
-    let mut p = Proof { thms: 0, strings: 0 };
+    let mut p = Proof {
+        thms: 0,
+        strings: 0,
+    };
 
     // Each string is built once and kept on the string stack. sfx[k] is the list of characters from k onwards
     p.constant("[]");
