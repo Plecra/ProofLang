@@ -42,8 +42,6 @@ where a: a :: Bool
 where b: b :: Bool
 where c: c :: Bool
 
-var #op
-where #op: infix #op
 var #chr
 where #chr: alpha #chr
 
@@ -113,16 +111,11 @@ eq.beta: ((\x. eT) x) = eT
 inst: a ==> a[xT := eT]
 ty-inst: a['n := T] = b ==> a ==> b
 
-// the application rule needs to be duplicated
-infix.app: infix 
-infix.imp: infix  ->
-infix.eq: infix  =
-
 // -- Substitution evaluation --
 fresh.var-neq: |- bytes.neq "x" "y" ==> |- fresh x y
 fresh.lam-eq: |- fresh x (\x. eU)
 fresh.lam-neq: |- fresh x eT ==> |- fresh x (\y. eT)
-fresh.op: |- fresh x f ==> |- fresh x eT ==> |- fresh x (f#op eT)
+fresh.app: |- fresh x f ==> |- fresh x eT ==> |- fresh x (f eT)
 
 Expr.subst: eU[xT := eT] :: U
 subst.var-eq: xT[xT := eT] = eT
@@ -133,7 +126,7 @@ subst.lam-neq: x :: V ==> y :: U ==> z :: V
   ==> |- bytes.neq "x" "y"
   ==> |- bytes.neq "z" "y" ==> |- fresh z eT ==> |- fresh z eU
   ==> (\x. eT)[y := eU] = (\z. eT[x := z][y := eU])
-subst.op: (f#op eT)[x := eU] = (f[x := eU]#op eT[x := eU])
+subst.app: (f eT)[x := eU] = (f[x := eU] eT[x := eU])
 
 subst-ty.var: type 'm['m := U] = U
 subst-ty.fun: type a['m := U] = a' ==> type b['m := U] = b' ==> type (Fun a b)['m := U] = (Fun a' b')
@@ -149,4 +142,4 @@ subst-ty-in-expr.var: type T['m := U] = V ==> n@T['m := U] = n@V
 subst-ty-in-expr.const: type T['m := U] = V ==> ?n@T['m := U] = ?n@V
 subst-ty-in-expr.lam: type T['m := U] = V ==> |- bytes.neq "n@V" "y" ==> |- fresh n@T eU 
   ==> (\xT. eU)['m := U] = (\n@V. eU[xT := n@V]['m := U])
-subst-ty-in-expr.op: (f#op eT)['n := U] = (f['n := U]#op eT['n := U])
+subst-ty-in-expr.app: (f eT)['n := U] = (f['n := U] eT['n := U])
