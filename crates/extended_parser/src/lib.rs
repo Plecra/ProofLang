@@ -3,8 +3,11 @@
 
 use kernel::{Rule, Theory};
 use std::collections::HashSet;
-type RuleMeta<'a> = (&'a str, u32);
-type TheoryMeta<'a> = Vec<RuleMeta<'a>>;
+/// `(name, arity, param_names)`: `param_names` lists the variable names bound by
+/// `#0..#arity` in the rule's premises/conclusion, in `#N` order, for use by
+/// callers (e.g. codegen) that want readable parameter names.
+pub type RuleMeta<'a> = (&'a str, u32, Vec<String>);
+pub type TheoryMeta<'a> = Vec<RuleMeta<'a>>;
 struct RuleContext {
     variables: Vec<String>,
     triggers_constraint: Vec<HashSet<usize>>,
@@ -144,7 +147,8 @@ pub fn parse_theory(source: &str) -> Result<(TheoryMeta<'_>, Theory), Error> {
         );
         premises.extend(explicit_premises.iter().map(|s| relabel(&cx.variables, s, &used)));
         let conclusion = relabel(&cx.variables, conclusion, &used);
-        meta.push((name, used.len() as u32));
+        let param_names = used.iter().map(|&v| cx.variables[v].clone()).collect();
+        meta.push((name, used.len() as u32, param_names));
         rules.push(Rule(premises, conclusion));
     }
     Ok((meta, rules))

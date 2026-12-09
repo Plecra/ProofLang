@@ -3,6 +3,21 @@
 version = 4
 
 [[package]]
+name = "codegen"
+version = "0.1.0"
+dependencies = [
+ "extended_parser",
+ "kernel",
+]
+
+[[package]]
+name = "extended_parser"
+version = "0.1.0"
+dependencies = [
+ "kernel",
+]
+
+[[package]]
 name = "kernel"
 version = "0.1.0"
 
@@ -14,5 +29,6 @@ version = "0.1.0"
 name = "repl"
 version = "0.1.0"
 dependencies = [
+ "extended_parser",
  "kernel",
 ]

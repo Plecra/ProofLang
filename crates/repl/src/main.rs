@@ -46,7 +46,7 @@ fn main() {
     let names = meta
         .iter()
         .enumerate()
-        .map(|(i, &(name, _))| (name, i as u32))
+        .map(|(i, (name, _, _))| (*name, i as u32))
         .collect::<HashMap<_, _>>();
     for (meta, rule) in meta.iter().zip(&theory) {
         println!("{}: {:?} {:?}", meta.0, rule.premises, rule.conclusion);
