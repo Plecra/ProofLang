@@ -82,7 +82,7 @@ sugar: atom a (s1) ==> a ==> s1
 mp: a -> b ==> a ==> b
 weakening: a -> (b -> a)
 contraction: (a -> (b -> c)) -> ((a -> b) -> (a -> c))
-forall.gen: a ==> (forall x. a)
+forall.gen: a ==> forall x. a
 // I think this needs to be an object logic implication, we
 // want to apply it within contexts. However it's unclear
 // whether we could derive that after proving the equivalence with
