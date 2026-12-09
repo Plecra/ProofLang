@@ -10,9 +10,9 @@
 // We need to take care with the meaning of `ascii.InRange`:
 // it can only be implemented as byte comparison in files with an ascii-compatible encoding.
 // That's generally fine, but it does mean we need to be explicit about the file's encoding
-var c
-alpha.lower: ascii.InRange a, z, c ==> alpha c
-alpha.upper: ascii.InRange A, Z, c ==> alpha c
+var #chr
+alpha.lower: ascii.InRange a, z, #chr ==> alpha #chr
+alpha.upper: ascii.InRange A, Z, #chr ==> alpha #chr
 
 var T U V
 where T: T :: Type
@@ -36,19 +36,22 @@ where z: Var z
 where xT: Var xT
 where xT: xT :: T
 
-var a b s1 s2 
+var s1 s2
+var a b c
 where a: a :: Bool
 where b: b :: Bool
+where c: c :: Bool
 
 var #op
-var #C
 where #op: infix #op
+var #chr
+where #chr: alpha #chr
 
 Type.Var: 'n :: Type
 Type.Fun: (Fun T U) :: Type
 
-Ident.head: alpha c ==> Ident c
-Ident.cons: Ident s1 ==> alpha #C ==> Ident s1#C
+Ident.head: Ident #chr
+Ident.cons: Ident s1 ==> Ident s1#chr
 
 // -- Grammar of functions --
 Var.intro: Var n@T

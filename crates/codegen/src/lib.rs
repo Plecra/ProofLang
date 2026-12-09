@@ -72,9 +72,22 @@ impl Verifier {
         writeln!(self.out, "show")?;
         Ok(())
     }
+    pub fn dup_string(&mut self, s: Str) -> Result<()> {
+        writeln!(self.out, "dup_string {}", self.string_stack - 1 - s.location)?;
+        Ok(())
+    }
     pub fn ascii_range(&mut self, start: u8, end: u8, c: u8) -> Result<Proof> {
         let location = self.proof_stack;
         writeln!(self.out, "ascii_range {} {} {}", start as char, end as char, c as char)?;
+        self.proof_stack += 1;
+        Ok(Proof { location })
+    }
+    /// Proves `|- bytes.neq "a" "b"` for two string literals known (by the caller)
+    /// to be unequal. Consumes no `Str` stack slots: `a`/`b` are passed directly
+    /// as the literal bytes to compare, not as previously-built `Str` values.
+    pub fn neq_string(&mut self, a: &str, b: &str) -> Result<Proof> {
+        let location = self.proof_stack;
+        writeln!(self.out, "constant {a}\nconstant {b}\nneq_string")?;
         self.proof_stack += 1;
         Ok(Proof { location })
     }
