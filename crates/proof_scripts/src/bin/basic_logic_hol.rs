@@ -1,5 +1,6 @@
 use std::collections::BTreeMap;
 use std::collections::HashMap;
+use std::f32::consts::E;
 
 include!(concat!(env!("OUT_DIR"), "/pretty_hol_verifier.rs"));
 
@@ -95,6 +96,7 @@ struct Decl {
     /// `n@T :: T`
     typed: Proof,
 }
+#[derive(Clone)]
 struct Node {
     t: Typed,
     /// the surface syntax, as it appears in `atom expr surface`
@@ -130,6 +132,19 @@ impl Prop {
             sugar: node.inner,
             parse_from_src: node.atom,
             is_bool: node.t.typed, // assuming the type of the term indicates if it's a Bool
+        })
+    }
+    fn to_node(&self, v: &mut Verifier, p: &mut TermParser) -> PResult<Node> {
+        let bool = p.bool_ty(v)?;
+        Ok(Node {
+            t: Typed {
+                expr: self.expr,
+                ty: bool,
+                typed: self.is_bool,
+            },
+            surface: self.expr,
+            inner: self.sugar,
+            atom: self.parse_from_src,
         })
     }
 }
@@ -373,19 +388,31 @@ impl TermParser {
         let inner = self.cat(v, &["", " -> "], &[ap, bp]);
         Prop::from_node(self.node(v, t, inner, atom))
     }
-    fn eq(&mut self, v: &mut Verifier, a: &Node, b: &Node) -> PResult<Node> {
+    fn eq_const(&mut self, v: &mut Verifier, t: &Ty) -> PResult<Typed> {
         let bool_ty = self.bool_ty(v)?;
-        // v.show_thm(bool_ty.is_type)?;
-        let inner_ty = self.fun_ty(v, &b.t.ty, &bool_ty)?;
-        // todo!();
-        let eq_ty = self.fun_ty(v, &a.t.ty, &inner_ty)?;
-        let eq = self.op_const(v, "eq", eq_ty)?;
+        let inner_ty = self.fun_ty(v, &t, &bool_ty)?;
+        let eq_ty = self.fun_ty(v, &t, &inner_ty)?;
+        self.op_const(v, "eq", eq_ty)
+    }
+    fn eq(&mut self, v: &mut Verifier, a: &Node, b: &Node) -> PResult<Node> {
+        // let bool_ty = self.bool_ty(v)?;
+        // // v.show_thm(bool_ty.is_type)?;
+        // let inner_ty = self.fun_ty(v, &b.t.ty, &bool_ty)?;
+        // // todo!();
+        // let eq_ty = self.fun_ty(v, &a.t.ty, &inner_ty)?;
+        let eq = self.eq_const(v, &a.t.ty)?;
         let partial = self.app_typed(v, &eq, &a.t)?;
         let t = self.app_typed(v, &partial, &b.t)?;
         let atom = v.parse_eq(a.t.ty.s, b.t.ty.s, b.t.ty.s,
                 a.t.expr, b.t.expr, a.surface, b.surface, a.t.ty.is_type, b.t.ty.is_type,b.t.ty.is_type,
                 a.t.typed, b.t.typed, a.atom, b.atom)?;
         let inner = self.cat(v, &["", " = "], &[a.surface, b.surface]);
+        Ok(self.node(v, t, inner, atom))
+    }
+    fn mk_app(&mut self, v: &mut Verifier, a: &Node, b: &Node) -> PResult<Node> {
+        let t = self.app_typed(v, &a.t, &b.t)?;
+        let atom = v.parse_app(a.t.ty.s, b.t.ty.s, a.t.expr, b.t.expr, a.surface, b.surface, a.t.ty.is_type, b.t.ty.is_type, a.t.typed, b.t.typed, a.atom, b.atom)?;
+        let inner = self.cat(v, &["", " "], &[a.surface, b.surface]);
         Ok(self.node(v, t, inner, atom))
     }
     fn compound(&mut self, cx: &mut HashMap<String, Ty>, v: &mut Verifier, c: &mut Cursor) -> PResult<Node> {
@@ -443,10 +470,7 @@ impl TermParser {
                 Ok(self.node(v, t, inner, atom))
             } else {
                 let b = self.term(cx, v, c)?;
-                let t = self.app_typed(v, &a.t, &b.t)?;
-                let atom = v.parse_app(a.t.ty.s, b.t.ty.s, a.t.expr, b.t.expr, a.surface, b.surface, a.t.ty.is_type, b.t.ty.is_type, a.t.typed, b.t.typed, a.atom, b.atom)?;
-                let inner = self.cat(v, &["", " "], &[a.surface, b.surface]);
-                Ok(self.node(v, t, inner, atom))
+                self.mk_app(v, &a, &b)
             }
         }
     }
@@ -541,6 +565,30 @@ fn weakening(v: &mut Verifier, p: &mut TermParser, a: &Prop, b: &Prop) -> PResul
         proof: res
     })
 }
+fn eq_mp(v: &mut Verifier, p: &mut TermParser, a: &Prop, b: &Prop) -> PResult<Fact> {
+    // let a_ = a.prop.as_bool().as_typed(v, p)?;
+    // let a_forgetful = p.self_atom(v, &a_)?;
+    // let b_ = b.as_bool().as_typed(v, p)?;
+    // let b_forgetful = p.self_atom(v, &b_)?;
+    // let a_eq_b = p.eq(v, &a_forgetful, &b_forgetful)?;
+    
+    // let hs = v.sugar(a_eq_b.inner.unwrap(), a_eq_b.t.expr, a_eq_b.t.typed, a_eq_b.atom, eq.proof)?;
+    let h1 = v.eq_mp(a.expr, b.expr, a.is_bool, b.is_bool)?;
+    let a_imp_b = p.imp(v, a, b)?;
+    let anode = a.to_node(v, p)?;
+    let bnode = b.to_node(v, p)?;
+    // v.out.write_all(b"\n\n\n")?;
+    // v.show_thm(anode.is_bool)?;
+    // v.out.flush().unwrap();
+    // std::process::exit(0);
+    let eq = p.eq(v, &anode, &bnode)?;
+    let cncl = p.imp(v, &Prop::from_node(eq)?, &a_imp_b)?;
+    let h1_core = v.desugar(cncl.sugar.unwrap(), cncl.expr, cncl.is_bool, cncl.parse_from_src, h1)?;
+    Ok(Fact {
+        prop: cncl,
+        proof: h1_core,
+    })
+}
 fn refl(v: &mut Verifier, p: &mut TermParser, a: &Node) -> PResult<Fact> {
     let a_a = p.eq(v, a, a)?;
     let h1 = v.eq_refl(a.t.ty.s, a.t.expr, a.t.ty.is_type, a.t.typed)?;
@@ -582,26 +630,174 @@ fn mp(v: &mut Verifier, p: &mut TermParser, imp: &Fact, a: &Fact, b: &Prop) -> P
 // mp (a -> (b -> a) -> a)
 // mp (a -> (b -> a))
 fn assume(v: &mut Verifier, p: &mut TermParser, a: &Prop) -> PResult<Fact> {
-    // Implementation of assume goes here
     let true_typed = p.parse_prop(v, "x@Bool")?;
     let device = p.imp(v, &true_typed, a)?;
     let a_b_a = p.imp(v, a, &device)?;
     let assum = p.imp(v, a, a)?;
     let concl1 = p.imp(v, &a_b_a, &assum)?;
-    v.show_thm(device.is_bool)?;
     let find_assum = contraction(v, p, a, &device, a)?;
-    v.show_thm(find_assum.proof)?;
-    find_assum.show_sugared(v)?;
     let elim1 = weakening(v, p, a, &device)?;
-    elim1.show_sugared(v)?;
-    v.show_thm(concl1.is_bool)?;
-    v.show_thm(concl1.parse_from_src)?;
     let find_assum1 = mp(v, p, &find_assum, &elim1, &concl1)?;
     let elim2 = weakening(v, p, a, &true_typed)?;
-    // find_assum1.show_sugared(v)?;
-    // elim2.show_sugared(v)?;
-    // todo!();
     mp(v, p, &find_assum1, &elim2, &assum)
+}
+fn imp_trans(v: &mut Verifier, p: &mut TermParser, a: &Prop, b: &Prop, c: &Prop) -> PResult<Fact> {
+    // (a -> b -> c) -> (a -> b) -> (a -> c)
+    // (b -> c) -> (a -> b -> c) -> (a -> b) -> (a -> c)
+    // apply contr
+    // ((b -> c) -> (a -> b -> c) -> (a -> b) -> (a -> c)) -> ((b -> c) -> (a -> b -> c)) -> ((b -> c) -> (a -> b) -> (a -> c))
+    // mp
+    // ((b -> c) -> (a -> b -> c)) -> ((b -> c) -> (a -> b) -> (a -> c))
+    // mp weakening
+    // (b -> c) -> (a -> b) -> (a -> c) 
+    let ab = p.imp(v, a, b)?;
+    let bc = p.imp(v, b, c)?;
+    let abc = p.imp(v, a, &bc)?;
+    let ac = p.imp(v, a, c)?;
+    let contr2 = p.imp(v, &ab, &ac)?;
+    let contr = p.imp(v, &abc, &contr2)?;
+    let bc_contr = p.imp(v, &bc, &contr)?;
+    let v1 = contraction(v, p, a, b, c)?;
+    let v2 = weakening(v, p, &bc, a)?;
+
+    let v3 = weakening(v, p, &v1.prop, &bc)?;
+    let v4 = mp(v, p, &v3, &v1, &bc_contr)?;
+    let v5 = contraction(v, p, &bc,  &abc, &contr2)?;
+    let bc_abc = p.imp(v, &bc, &abc)?;
+    let concl = p.imp(v, &bc, &contr2)?;
+    let concl2 = p.imp(v, &bc_abc, &concl)?;
+    let v6 = mp(v, p, &v5, &v4, &concl2)?;
+    mp(v, p, &v6, &v2, &concl)
+    
+}
+fn app_cong(v: &mut Verifier, p: &mut TermParser, f1: &Node, f2: &Node, a: &Node, b: &Node) -> PResult<Fact> {
+    let Some(sig) = &f1.t.ty.fun else {
+        return Err(String::from("Expected function type for f1").into());
+    };
+    let app_cong = v.eq_app_cong(
+        sig.0.s, sig.1.s,
+        a.t.expr, b.t.expr, 
+        f1.t.expr, f2.t.expr,
+        sig.0.is_type, sig.1.is_type,
+        a.t.typed, b.t.typed,
+        f1.t.typed, f2.t.typed
+    // /    premise0, premise1, premise2, premise3, premise4, premise5
+    )?;
+    let eq_a = p.mk_app(v, &f1, &a)?;
+    let eq_b = p.mk_app(v, &f2, &b)?;
+    let eq_apps = p.eq(v, &eq_a, &eq_b)?;
+    let a_eq_b = p.eq(v, &a, &b)?;
+    let f1_eq_f2 = p.eq(v, &f1, &f2)?;
+    let cncl1 = p.imp(v, &Prop::from_node(a_eq_b)?, &Prop::from_node(eq_apps)?)?;
+    let cncl2 = p.imp(v, &Prop::from_node(f1_eq_f2)?, &cncl1)?;
+    let app_cong_core = {
+        // let a_ = a.as_bool().as_typed(v, p)?;
+        // let a_forgetful = Prop::from_node(p.self_atom(v, &a_)?)?;
+        // let b_ = b.as_bool().as_typed(v, p)?;
+        // let b_forgetful = Prop::from_node(p.self_atom(v, &b_)?)?;
+        // v.show_thm(cncl2.parse_from_src).unwrap();
+        // todo!();
+        // v.show_thm(app_cong).unwrap();
+        v.desugar(
+            cncl2.sugar.unwrap(),
+            cncl2.expr,
+            cncl2.is_bool,
+            cncl2.parse_from_src,
+            app_cong
+        )?
+    };
+    Ok(Fact {
+        prop: cncl2,
+        proof: app_cong_core,
+    })
+}
+fn symm(v: &mut Verifier, p: &mut TermParser, a: &Prop, b: &Prop) -> PResult<Fact> {
+    
+// ?= = ?= refl
+// a = b -> a = b assumption (will have to be derived as the standard SKI derivation from SK)
+// a = b -> (?= a) = (?= b) app-cong
+// a = a refl
+// a = b -> ((?= a) a) = ((?= b) a) app-cong
+// a = a refl
+// (('= a) a) = (('= b) a) -> ((?= a) a) -> ((?= b) a) eq.mp
+
+    let bool_ty = p.bool_ty(v)?;
+    let eq_v = p.eq_const(v, &bool_ty)?;
+    let atom = v.parse_core(eq_v.ty.s, eq_v.expr, eq_v.ty.is_type, eq_v.typed)?;
+    let eq_node = Node { surface: eq_v.expr, t: eq_v.clone(), inner: None, atom };
+    let eqrefl = refl(v, p, &eq_node)?;
+
+    let anode = a.to_node(v, p)?;
+    let a_eq = p.mk_app(v, &eq_node, &anode)?;
+    let bnode = b.to_node(v, p)?;
+    let a_eq_b = p.mk_app(v, &a_eq, &bnode)?;
+    let from_aeqb = assume(v, p, &Prop::from_node(a_eq_b.clone())?)?;
+    v.show_thm(from_aeqb.proof).unwrap();
+    let app_cong1 = app_cong(v, p, &eq_node, &eq_node, &anode, &bnode)?;
+    let eq_a = p.mk_app(v, &eq_node, &anode)?;
+    let eq_b = p.mk_app(v, &eq_node, &bnode)?;
+    let eq_apps = p.eq(v, &eq_a, &eq_b)?;
+    let a_eq_b = p.eq(v, &anode, &bnode)?;
+    let cncl1 = p.imp(v, &Prop::from_node(a_eq_b.clone())?, &Prop::from_node(eq_apps.clone())?)?;
+    let app_cong_ = mp(v, p, &app_cong1, &eqrefl, &cncl1)?;
+    app_cong_.show_sugared(v)?;
+    let app_cong2 = app_cong(v, p, &eq_a, &eq_b, &anode, &anode)?;
+    app_cong2.show_sugared(v)?;
+    let a_refl = refl(v, p, &anode)?;
+    let eq_a_a = p.mk_app(v, &eq_a, &anode)?;
+    let eq_b_a = p.mk_app(v, &eq_b, &anode)?;
+    let heq2 = p.eq(v, &eq_a_a, &eq_b_a)?;
+    let concl1 = p.imp(v, &Prop::from_node(eq_apps.clone())?, &Prop::from_node(heq2.clone())?)?;
+    let imp1 = p.imp(v, &Prop::from_node(eq_apps.clone())?, &a_refl.prop)?;
+    let concl2 = p.imp(v, &imp1, &concl1)?;
+    let elim_refl = contraction(v, p, &Prop::from_node(eq_apps.clone())?, &a_refl.prop, &Prop::from_node(heq2.clone())?)?;
+    let elimd1 = mp(v, p, &elim_refl, &app_cong2, &concl2)?;
+    // let h1 = imp_trans(v, p,)
+    let h3 = weakening(v, p, &a_refl.prop, &Prop::from_node(eq_apps.clone())?)?;
+    // let weaker = p.imp(v, &Prop::from_node(eq_apps.clone())?, &a_refl.prop)?;
+    let h4 = mp(v, p, &h3, &a_refl, &imp1)?;
+    let h5 = mp(v, p, &elimd1, &h4, &concl1)?;
+    let h6 = imp_trans(v, p, &Prop::from_node(a_eq_b.clone())?, &Prop::from_node(eq_apps.clone())?, &Prop::from_node(heq2.clone())?)?;
+    let imp3 = p.imp(v, &Prop::from_node(a_eq_b.clone())?, &Prop::from_node(heq2.clone())?)?;
+    let imp4 = p.imp(v, &cncl1, &imp3)?;
+    let h7 = mp(v, p, &h6, &h5, &imp4)?;
+    let h8 = mp(v, p, &h7, &app_cong_, &imp3)?;
+    let h9 = eq_mp(v, p, &Prop::from_node(eq_a_a)?, &Prop::from_node(eq_b_a.clone())?)?;
+    let heq2prop = Prop::from_node(heq2.clone())?;
+    let eq_b_a_prop = Prop::from_node(eq_b_a.clone())?;
+    let elim = p.imp(v, &a_refl.prop, &eq_b_a_prop)?;
+    // let elim1 = p.imp(v, &a_refl.prop, &eq_b_a_prop)?;
+    let h10 = imp_trans(v, p, &Prop::from_node(a_eq_b.clone())?, &heq2prop, &elim)?;
+    // let cncl2_3 = p.imp(v, &heq2prop, &eq_b_a_prop)?;
+    // let elim = p.imp(v, &heq2prop, &a_refl.prop)?;
+    // let concl1_3 = p.imp(v, &elim, &cncl2_3)?;
+    // (b -> c) -> (a -> b) -> (a -> c)
+    let ab = imp3.clone();
+    let ac = p.imp(v, &Prop::from_node(a_eq_b.clone())?, &elim)?;
+    let elim2 = p.imp(v, &ab, &ac)?;
+    let h11 = mp(v, p, &h10, &h9, &elim2)?;
+    let h12 = mp(v, p, &h11, &h8, &ac)?;
+    
+    let h13 = contraction(v, p, &Prop::from_node(a_eq_b.clone())?, &a_refl.prop, &eq_b_a_prop)?;
+    let ab = p.imp(v, &Prop::from_node(a_eq_b.clone())?, &a_refl.prop)?;
+    let ac = p.imp(v, &Prop::from_node(a_eq_b.clone())?, &eq_b_a_prop)?;
+    let abac = p.imp(v, &ab, &ac)?;
+    let h14 = mp(v, p, &h13, &h12, &abac)?;
+    let h15 = {
+        let h1 = weakening(v, p, &a_refl.prop, &Prop::from_node(a_eq_b.clone())?)?;
+        mp(v, p, &h1, &a_refl, &ab)?
+    };
+    let h16 = mp(v, p, &h14, &h15, &ac)?;
+
+    let anode = a.to_node(v, p)?;
+    let bnode = b.to_node(v, p)?;
+    let a1 = p.eq(v, &anode, &bnode)?;
+    let a2 = p.eq(v, &bnode, &anode)?;
+    let imp = p.imp(v, &Prop::from_node(a1)?, &Prop::from_node(a2)?)?;
+    Ok(Fact {
+        prop: imp,
+        proof: h16.proof,
+    })
 }
 fn main() {
     let out = Box::new(std::io::BufWriter::new(std::io::stdout().lock()));
@@ -627,6 +823,7 @@ fn main() {
     // fact.show_sugared(&mut verifier).unwrap();
     let a_bool = parser.parse_prop(&mut verifier, "a@Bool").unwrap();
     let b_bool = parser.parse_prop(&mut verifier, "b@Bool").unwrap();
+    let c_bool = parser.parse_prop(&mut verifier, "c@Bool").unwrap();
     let fact2 = weakening(&mut verifier, &mut parser, &a_bool, &b_bool).unwrap();
     // verifier.show_thm(fact2.prop.is_bool).unwrap();
     verifier.show_thm(fact2.proof).unwrap();
@@ -640,6 +837,12 @@ fn main() {
     h1.show_sugared(&mut verifier).unwrap();
 
     let assum_fact = assume(&mut verifier, &mut parser, &a_bool).unwrap();
+    verifier.show_thm(assum_fact.proof).unwrap();
+    assum_fact.show_sugared(&mut verifier).unwrap();
+    let assum_fact = imp_trans(&mut verifier, &mut parser, &a_bool, &b_bool, &c_bool).unwrap();
+    verifier.show_thm(assum_fact.proof).unwrap();
+    assum_fact.show_sugared(&mut verifier).unwrap();
+    let assum_fact = symm(&mut verifier, &mut parser, &a_bool, &b_bool).unwrap();
     verifier.show_thm(assum_fact.proof).unwrap();
     assum_fact.show_sugared(&mut verifier).unwrap();
 }

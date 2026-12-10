@@ -22,7 +22,7 @@ where V: V :: Type
 var eT e1_T e2_T e3_T eU e1_U e2_U f f2 n m x y z xT
 where eT: eT :: T
 where e1_T: e1_T :: T
-where e2_T: e2_T :: T 
+where e2_T: e2_T :: T
 where e3_T: e3_T :: T
 where eU: eU :: U
 where e1_U: e1_U :: U
@@ -98,7 +98,7 @@ eq.mp: (a = b) -> (a -> b)
 eq.intro-bool: (a -> b) -> ((b -> a) -> a = b)
 eq.refl: eT = eT
 eq.trans: (e1_T = e2_T) -> ((e2_T = e3_T) -> (e1_T = e3_T))
-eq.app-cong: f2 :: (Fun T U) ==> (f = f2) -> ((e1_T = e2_T) -> ((f e1_T = f2 e2_T)))
+eq.app-cong: f2 :: (Fun T U) ==> (f = f2) -> ((e1_T = e2_T) -> ((f e1_T) = (f2 e2_T)))
 eq.lam-cong: (forall x. e1_U = e2_U) -> ((\x. e1_U) = (\x. e2_U))
 // alpha equivalence. We state this as an inference rule to keep `abs`
 // a simple useful form for the object logic. I expect they could be blended
